@@ -9,7 +9,7 @@ public interface ISearchPersons
 
     public class Request
     {
-        public int Id { get; set; }
+        public int? Id { get; set; }
         public string SearchItem { get; set; }
     }
 }

@@ -9,8 +9,8 @@ public interface ISearchUsers
 
     public class Request
     {
+        public int? Id { get; set; }
         public string Username { get; set; }
         public string SearchItem { get; set; }
-        public int Id { get; set; }
     }
 }

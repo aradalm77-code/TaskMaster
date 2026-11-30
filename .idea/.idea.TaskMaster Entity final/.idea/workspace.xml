@@ -15,7 +15,14 @@
   <component name="ChangeListManager">
     <list default="true" id="3b3c53e5-d062-4347-9da9-37737ce890a0" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskMaster Entity final/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskMaster Entity final/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/UpdateUser.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/UpdateUser.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/config/applicationhost.config" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/config/applicationhost.config" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Persons/ISearchPersons.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Persons/ISearchPersons.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/ISearchUsers.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/ISearchUsers.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskMaster.Application/Extensions/FilterById.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Application/Extensions/FilterById.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/PersonDataAccess.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/PersonDataAccess.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/SearchPersons.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/SearchPersons.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/SearchUsers.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/SearchUsers.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/UserDataAccess.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/UserDataAccess.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,7 +56,7 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/aae07d6fa6344403897890627173b85c573538/bb/eed78b8d/String.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/3020f90f960f433086d545c4e07afdfd531820/90/7c0daa0d/String.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/TaskMaster.Application/Extensions/FilterById.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="McpProjectServerCommands">
@@ -184,6 +191,7 @@
       <workItem from="1795237893258" duration="77000" />
       <workItem from="1795437721140" duration="43000" />
       <workItem from="1795498130383" duration="610000" />
+      <workItem from="1796035218378" duration="502000" />
     </task>
     <task id="LOCAL-00001" summary="تمیزکاری">
       <option name="closed" value="true" />
@@ -205,7 +213,6 @@
     <option name="OPEN_GENERIC_TABS">
       <map>
         <entry key="ee877401-738e-4d45-8bc5-e0d90447f664" value="TOOL_WINDOW" />
-        <entry key="13feb559-c6f0-4cb3-abc8-6ace28a6e267" value="EDITOR" />
       </map>
     </option>
     <option name="RECENT_FILTERS">
@@ -236,11 +243,6 @@
     </option>
     <option name="TAB_STATES">
       <map>
-        <entry key="13feb559-c6f0-4cb3-abc8-6ace28a6e267">
-          <value>
-            <State />
-          </value>
-        </entry>
         <entry key="MAIN">
           <value>
             <State>

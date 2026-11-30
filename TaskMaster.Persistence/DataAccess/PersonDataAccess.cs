@@ -4,7 +4,7 @@ using TaskMaster.Domain.Entities;
 
 namespace TaskMaster.Persistence.DataAccess;
 
-public class PersonDataAccess(IDb db, ISearchPersons searchPersons) : IPersonDataAccess
+public class PersonDataAccess(IDb db) : IPersonDataAccess
 {
     public void RemoveById(int id)
     {

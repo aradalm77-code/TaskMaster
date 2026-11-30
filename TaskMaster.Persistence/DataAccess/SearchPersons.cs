@@ -15,9 +15,12 @@ public class SearchPersons(IDb db) : ISearchPersons
         if (request is null)
             return items;
 
-        if (request.Id != 0) items = items.Where(p => p.Id == request.Id);
-        if (!string.IsNullOrWhiteSpace(request.SearchItem)) items = items.FilterById(request.Id);
-        // items = items.Where(p => p.FirstName.Contains(request.SearchItem) || p.LastName.Contains(request.SearchItem));
+        items = items.FilterById(request.Id);
+
+        if (!string.IsNullOrWhiteSpace(request.SearchItem))
+            items = items.Where(p => p.FirstName.Contains(request.SearchItem) || p.LastName.Contains(request.SearchItem));
+
+
         return items;
     }
 }

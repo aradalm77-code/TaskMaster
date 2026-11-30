@@ -15,11 +15,18 @@ public class SearchUsers(IDb db) : ISearchUsers
 
     private IQueryable<User> Respond(ISearchUsers.Request request, IQueryable<User> items)
     {
+        if (request is null)
+            return items;
+
+        items = items.FilterById(request.Id);
+
         if (!string.IsNullOrWhiteSpace(request?.SearchItem))
             items = items.Where(e => e.Username.Contains(request.SearchItem.Replace(" ", "")));
-        if (!string.IsNullOrWhiteSpace(request?.Username)) items = items.Where(e => e.Username == request.Username);
-        if (request.Id != 0) items = items.FilterById(request.Id);
-        // items = items.Where(e => e.Id == request.Id);
+
+        if (!string.IsNullOrWhiteSpace(request?.Username))
+            items = items.Where(e => e.Username == request.Username);
+
+
         return items;
     }
 }

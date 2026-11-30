@@ -5,26 +5,20 @@ using TaskMaster.Domain.Entities;
 
 namespace TaskMaster.Persistence.DataAccess;
 
-public class UserDataAccess(ISearchUsers searchUser, IDb _context) : IUserDataAccess
+public class UserDataAccess(ISearchUsers searchUser, IDb db) : IUserDataAccess
 {
     public void Add(User user)
     {
-        _context.Add(user);
+        db.Add(user);
     }
 
     public void Edit(User user)
     {
-        _context.Update(user);
+        db.Update(user);
     }
 
     public void RemoveById(int id)
     {
-        //var hasUser = searchUser.Respond(new ISearchUsers.Request { Id = id }).Any();
-
-        //if (!hasUser)throw new AppException("user does not Exist");
-
-        // var items = searchUser.Respond();
-
         var user = searchUser.Respond(new ISearchUsers.Request { Id = id }).SingleOrDefault();
 
         Remove(user);
@@ -35,18 +29,8 @@ public class UserDataAccess(ISearchUsers searchUser, IDb _context) : IUserDataAc
         return searchUser.Respond(new ISearchUsers.Request { Username = username }).SingleOrDefault();
     }
 
-    public void Remove(User user)
+    private void Remove(User user)
     {
-        _context.Remove(user);
-    }
-
-    public User GetById(int id)
-    {
-        return searchUser.Respond(new ISearchUsers.Request { Id = id }).SingleOrDefault();
-    }
-
-    public IQueryable<User> GetAllUsers()
-    {
-        return searchUser.Respond();
+        db.Remove(user);
     }
 }
