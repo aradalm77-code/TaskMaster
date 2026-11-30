@@ -95,6 +95,7 @@
     <Compile Include="BaseInfo\Persons\ISearchPersons.cs" />
     <Compile Include="BaseInfo\Users\ISearchUsers.cs" />
     <Compile Include="BaseInfo\Users\IUserDataAccess.cs" />
+    <Compile Include="Extensions\ForamtPhoneNumber.cs" />
     <Compile Include="Interfaces\IDb.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -110,7 +111,6 @@
       <Name>TaskMaster.Domain</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
   <!-- C# Build Targets -->
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- NuGet Package Validation -->

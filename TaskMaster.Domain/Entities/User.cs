@@ -9,6 +9,7 @@ namespace TaskMaster.Domain.Entities
         public Person Person { get; set; }
         public int PersonId { get; set; }
         public string Username { get; set; }
+        public string PhoneNumber { get; set; }
         public string Password { get; set; }
         public int Score { get; set; }
         public UserRole.Role Role { get; set; }
@@ -16,10 +17,11 @@ namespace TaskMaster.Domain.Entities
         public User()
         {
         }
-        public User(Person person, string username, string password, UserRole.Role role)
+        public User(Person person, string username, string phoneNumber, string password, UserRole.Role role)
         {
             Person = person;
             Username = username;
+            PhoneNumber = phoneNumber;
             Password = password;
             Score = 0;
             Id = 0;

@@ -8,14 +8,13 @@ namespace TaskMaster.Persistence.DataAccess
 {
     public class SearchUsers(IDb db) : ISearchUsers
     {
-        public IQueryable<User> Respond(out int totalPages, ISearchUsers.Request request = null)
+        public IQueryable<User> Respond(ISearchUsers.Request request = null)
         {
-            return Respond(request, db.Query<User>(), out totalPages);
+            return Respond(request, db.Query<User>());
         }
 
-        private IQueryable<User> Respond(ISearchUsers.Request request, IQueryable<User> items, out int totalPages)
+        private IQueryable<User> Respond(ISearchUsers.Request request, IQueryable<User> items)
         {
-            totalPages = 0;
 
             if (!string.IsNullOrWhiteSpace(request?.SearchItem))
             {
@@ -29,16 +28,6 @@ namespace TaskMaster.Persistence.DataAccess
             if (request.Id != 0)
             {
                 items = items.Where(e => e.Id == request.Id);
-            }
-
-            if (request.PgeSize != 0 || request.PageNumber is not null)
-            {
-                int totalItems = items.Count();
-                totalPages = (int)Math.Ceiling((double)totalItems / request.PgeSize);
-
-                items = items.OrderBy(u => u.Id)
-                    .Skip((int)request.PageNumber * request.PgeSize)
-                    .Take(request.PgeSize);
             }
 
             return items;

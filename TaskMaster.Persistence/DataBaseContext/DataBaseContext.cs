@@ -6,10 +6,9 @@ using TaskMaster.Persistence.MapEntity;
 
 namespace TaskMaster.Persistence.DataBaseContext
 {
-    public class DataBaseContext(string connectionString) : DbContext(connectionString), IDb
+    public class DataBaseContext() : DbContext("name=DefaultConnection"), IDb
     {
         public DbSet<User> Users { get; set; }
-
 
         TEntity IDb.Add<TEntity>(TEntity entity)
         {
@@ -34,13 +33,16 @@ namespace TaskMaster.Persistence.DataBaseContext
             {
                 base.Set<TEntity>().Attach(entity);
             }
+
             base.Set<TEntity>().Remove(entity);
         }
+
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             modelBuilder.Configurations.Add(new UserConfiguration());
             base.OnModelCreating(modelBuilder);
         }
+
         public void Update<TEntity>(TEntity entity) where TEntity : class
         {
             Entry(entity).State = EntityState.Modified;

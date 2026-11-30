@@ -29,7 +29,7 @@ namespace TaskMaster.WebForm
             if (!IsPostBack)
             {
                 string id = Request.QueryString["id"];
-                var item = searchUsers.Respond(out int _, new ISearchUsers.Request { Id = Convert.ToInt32(id) }).Select(i => new
+                var item = searchUsers.Respond(new ISearchUsers.Request { Id = Convert.ToInt32(id) }).Select(i => new
                 {
                     i.Person.FirstName,
                     i.Person.LastName,

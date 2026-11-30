@@ -1,9 +1,7 @@
-﻿
-using System;
+﻿using System;
 using System.Linq;
 using System.Web;
 using System.Web.UI.WebControls;
-
 using TaskMaster.Application.BaseInfo.Persons;
 using TaskMaster.Application.BaseInfo.Users;
 using TaskMaster.Domain.Entities;
@@ -13,6 +11,7 @@ namespace TaskMaster.WebForm
     public partial class Users : System.Web.UI.Page
     {
         public ISearchUsers SearchUser { get; set; }
+
         public int CurrentPageNumber
         {
             get
@@ -21,12 +20,9 @@ namespace TaskMaster.WebForm
                     ? (int)ViewState["CurrentPageNumber"]
                     : 0;
             }
-            set
-            {
-                ViewState["CurrentPageNumber"] = value;
-            }
+            set { ViewState["CurrentPageNumber"] = value; }
         }
-        
+
         private int Totalpages
         {
             get
@@ -35,10 +31,7 @@ namespace TaskMaster.WebForm
                     ? (int)ViewState["Totalpages"]
                     : 0;
             }
-            set
-            {
-                ViewState["Totalpages"] = value;
-            }
+            set { ViewState["Totalpages"] = value; }
         }
 
         // Page size
@@ -53,33 +46,32 @@ namespace TaskMaster.WebForm
             //if (username is null) Response.Redirect("./Login.aspx");
             CurrentPageNumber = 0;
             LoadUsers();
-
         }
 
-        // Search
         protected void btnSearch_Click(object sender, EventArgs e)
         {
-            CurrentPageNumber = 0;
             LoadUsers();
         }
 
-        // Load users
+
         private void LoadUsers()
         {
             var request = new ISearchUsers.Request
             {
                 SearchItem = txtSearch.Text.Trim(),
-                PageNumber = CurrentPageNumber,
-                PgeSize = PageSize
             };
-            
-            var result = SearchUser.Respond(
-                out int totalPages,
-                request
-            );
+
+            var result = SearchUser.Respond(request);
+
+            int totalItems = result.Count();
+            int totalPages = (int)Math.Ceiling((double)totalItems / PageSize);
+
+            result = result.OrderBy(u => u.Id)
+                .Skip(CurrentPageNumber * PageSize)
+                .Take(PageSize);
 
             Totalpages = totalPages;
-            
+
             if (Totalpages <= 0)
             {
                 CurrentPageNumber = 0;
@@ -89,18 +81,9 @@ namespace TaskMaster.WebForm
                 if (CurrentPageNumber >= Totalpages)
                 {
                     CurrentPageNumber = Totalpages - 1;
-
-                    request.PageNumber = CurrentPageNumber;
-
-                    result = SearchUser.Respond(
-                        out totalPages,
-                        request
-                    );
-
-                    Totalpages = totalPages;
                 }
             }
-            
+
             var items = result
                 .Select(user => new
                 {
@@ -108,10 +91,10 @@ namespace TaskMaster.WebForm
                     Person = user.Person
                 })
                 .ToList();
-            
+
             UsersRepeater.ItemDataBound -= UsersRepeater_ItemDataBound;
             UsersRepeater.ItemDataBound += UsersRepeater_ItemDataBound;
-            
+
             UsersRepeater.DataSource = items;
             UsersRepeater.DataBind();
 
@@ -127,7 +110,7 @@ namespace TaskMaster.WebForm
                 Totalpages > 0 &&
                 CurrentPageNumber < Totalpages - 1;
         }
-        
+
         private void UsersRepeater_ItemDataBound(
             object sender,
             RepeaterItemEventArgs e)

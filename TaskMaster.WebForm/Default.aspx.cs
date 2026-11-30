@@ -114,11 +114,14 @@ namespace TaskMaster.WebForm
                 if (!int.TryParse(tboxAge.Text, out int age))
                     throw new AppException("Age must be a valid number.");
 
+                if (string.IsNullOrWhiteSpace(txtPhoneNumber.Text))
+                    throw new AppException("Please enter a phone number");
                 ICreateUser.Req req = new ICreateUser.Req
                 {
                     FirstName = txtFirstName.Text.Trim(),
                     LastName = txtLastName.Text.Trim(),
                     UserName = txtUsername.Text.Trim(),
+                    PhoneNumber = txtPhoneNumber.Text.Trim(),
                     Password = txtPassword.Text,
                     Age = age,
                     Gender = _Gender,

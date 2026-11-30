@@ -35,16 +35,16 @@ namespace TaskMaster.Persistence.DataAccess
         }
         public User GetById(int id)
         {
-            return searchUser.Respond(out int _, new ISearchUsers.Request { Id = id }).SingleOrDefault();
+            return searchUser.Respond(new ISearchUsers.Request { Id = id }).SingleOrDefault();
         }
         public IQueryable<User> GetAllUsers()
         {
-            return searchUser.Respond(out int _);
+            return searchUser.Respond();
         }
 
         public User GetByUsername(string username)
         {
-            return searchUser.Respond(out int _, new ISearchUsers.Request { Username = username }).SingleOrDefault();
+            return searchUser.Respond(new ISearchUsers.Request { Username = username }).SingleOrDefault();
         }
     }
 }

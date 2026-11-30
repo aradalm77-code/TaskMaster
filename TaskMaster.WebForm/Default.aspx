@@ -88,6 +88,21 @@
 
                     </div>
 
+                    <!-- Phone Number -->
+                    <div class="field">
+
+                        <label for="txtPhoneNumber">Phone number</label>
+
+                        <asp:TextBox
+                            ID="txtPhoneNumber"
+                            runat="server"
+                            CssClass="input"
+                            placeholder="e.g. +989123456789"
+                            MaxLength="20"
+                            autocomplete="tel" />
+
+                    </div>
+
                     <!-- Username -->
                     <div class="field full">
 

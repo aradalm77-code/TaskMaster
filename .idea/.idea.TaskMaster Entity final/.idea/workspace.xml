@@ -14,38 +14,21 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3b3c53e5-d062-4347-9da9-37737ce890a0" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskMaster Entity final/.idea/.name" beforeDir="false" />
+      <change afterPath="$PROJECT_DIR$/TaskMaster.Application/Extensions/ForamtPhoneNumber.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskMaster Entity final/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskMaster Entity final/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/config/applicationhost.config" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/config/applicationhost.config" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Persons/IPersonDataAccess.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Persons/IPersonDataAccess.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/CreateUser.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/CreateUser.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/GetUsers.cs" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/ICreateUser.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/ICreateUser.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/IGetUsers.cs" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/ISearchUsers.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/ISearchUsers.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/IUserDataAccess.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/IUserDataAccess.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/UpdateUser.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/UpdateUser.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Application/Interfaces/IDb.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Application/Interfaces/IDb.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TaskMaster.Application/TaskMaster.Application.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Application/TaskMaster.Application.csproj" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TaskMaster.Domain/Entities/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Domain/Entities/User.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Domain/Enums/Gender.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Domain/Enums/Gender.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Domain/Exceptions/AppException.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Domain/Exceptions/AppException.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Domain/Properties/AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Domain/Properties/AssemblyInfo.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/PersonDataAccess.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/PersonDataAccess.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/SearchPersons.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/SearchPersons.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/SearchUsers.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/SearchUsers.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/UserDataAccess.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/UserDataAccess.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TaskMaster.Persistence/DataBaseContext/DataBaseContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Persistence/DataBaseContext/DataBaseContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Persistence/MapEntity/UserConfiguration.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Persistence/MapEntity/UserConfiguration.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Persistence/Properties/AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Persistence/Properties/AssemblyInfo.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Persistence/TaskMaster.Persistence.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Persistence/TaskMaster.Persistence.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.WebForm/Components/MessageControl.ascx" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.WebForm/Components/MessageControl.ascx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskMaster.WebForm/Css/Register.css" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.WebForm/Css/Register.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskMaster.WebForm/Default.aspx" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.WebForm/Default.aspx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TaskMaster.WebForm/Default.aspx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.WebForm/Default.aspx.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.WebForm/EditUser.aspx" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.WebForm/EditUser.aspx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskMaster.WebForm/Default.aspx.designer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.WebForm/Default.aspx.designer.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TaskMaster.WebForm/EditUser.aspx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.WebForm/EditUser.aspx.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.WebForm/EditUser.aspx.designer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.WebForm/EditUser.aspx.designer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.WebForm/Global.asax.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.WebForm/Global.asax.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.WebForm/TaskMaster.WebForm.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.WebForm/TaskMaster.WebForm.csproj" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TaskMaster.WebForm/Users.aspx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.WebForm/Users.aspx.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -59,26 +42,29 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "history": [
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;history&quot;: [
     {
-      "state": "OPEN",
-      "assignee": "kihanfirozeye-rgb",
-      "author": "aradalm77-code"
+      &quot;state&quot;: &quot;OPEN&quot;,
+      &quot;assignee&quot;: &quot;kihanfirozeye-rgb&quot;,
+      &quot;author&quot;: &quot;aradalm77-code&quot;
     }
   ],
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "kihanfirozeye-rgb",
-    "author": "aradalm77-code"
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;kihanfirozeye-rgb&quot;,
+    &quot;author&quot;: &quot;aradalm77-code&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/aradalm77-code/TaskMaster.git",
-    "accountId": "e8a5758f-a0b5-4874-83f5-63c1b429ca33"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/aradalm77-code/TaskMaster.git&quot;,
+    &quot;accountId&quot;: &quot;e8a5758f-a0b5-4874-83f5-63c1b429ca33&quot;
   }
-}]]></component>
+}</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/aae07d6fa6344403897890627173b85c573538/bb/eed78b8d/String.cs" root0="FORCE_HIGHLIGHTING" />
+  </component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
@@ -86,61 +72,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="9.89831090241518E-67" />
-      <entry key="S2" value="3.154207606104392E-17" />
-      <entry key="S5" value="2.5106187088600835E-7" />
-      <entry key="S10" value="5.155269600810084E-4" />
-      <entry key="S30" value="0.12217981436336146" />
-      <entry key="S60" value="0.6907570919946275" />
-      <entry key="M2" value="2.2599814371107803" />
-      <entry key="M5" value="7.1748163520158155" />
-      <entry key="M10" value="16.70323756100088" />
-      <entry key="M15" value="25.24095488825445" />
-      <entry key="M30" value="40.98421863927292" />
-      <entry key="H1" value="53.54287616598309" />
-      <entry key="H2" value="61.547481620814" />
-      <entry key="H4" value="66.07647834728115" />
-      <entry key="D1" value="70.15051001112826" />
-      <entry key="W1" value="70.87791592673447" />
+      <entry key="MS100" value="6.741161433725674E-104" />
+      <entry key="MS500" value="4.036179641440616E-21" />
+      <entry key="S2" value="1.3404075821963775E-5" />
+      <entry key="S5" value="0.017041604733962108" />
+      <entry key="S10" value="0.184616224526379" />
+      <entry key="S30" value="0.9042141492173613" />
+      <entry key="S60" value="1.3698298614556446" />
+      <entry key="M2" value="1.8644085316188377" />
+      <entry key="M5" value="3.3329148174218926" />
+      <entry key="M10" value="10.867765796150785" />
+      <entry key="M15" value="23.39517939108582" />
+      <entry key="M30" value="62.92024323757528" />
+      <entry key="H1" value="116.972476488754" />
+      <entry key="H2" value="175.02592773459625" />
+      <entry key="H4" value="228.6356624278609" />
+      <entry key="D1" value="304.1860828760961" />
+      <entry key="W1" value="321.8746790536182" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000000078291347" />
-      <entry key="S5" value="1.000572117858956" />
-      <entry key="S10" value="1.0239189853245492" />
-      <entry key="S30" value="1.28812860014479" />
-      <entry key="S60" value="1.5387957898872215" />
-      <entry key="M2" value="1.7931908179614773" />
-      <entry key="M5" value="2.578973865243696" />
-      <entry key="M10" value="3.8245449021655253" />
-      <entry key="M15" value="4.676245331382611" />
-      <entry key="M30" value="5.973978712853228" />
-      <entry key="H1" value="6.871792208669308" />
-      <entry key="H2" value="7.403309346840175" />
-      <entry key="H4" value="7.692975606260609" />
-      <entry key="D1" value="7.947575593297184" />
-      <entry key="W1" value="7.9924794458539345" />
+      <entry key="S2" value="1.0000221244328746" />
+      <entry key="S5" value="1.0137388018159248" />
+      <entry key="S10" value="1.1172126350912441" />
+      <entry key="S30" value="1.4907152138804167" />
+      <entry key="S60" value="1.8069516695992167" />
+      <entry key="M2" value="2.816062732060297" />
+      <entry key="M5" value="5.8772826606156725" />
+      <entry key="M10" value="10.046791016198636" />
+      <entry key="M15" value="14.050575641834799" />
+      <entry key="M30" value="24.171175145776086" />
+      <entry key="H1" value="37.242484109941145" />
+      <entry key="H2" value="50.29427703262565" />
+      <entry key="H4" value="60.83165514412354" />
+      <entry key="D1" value="73.73071747235277" />
+      <entry key="W1" value="76.51537896184043" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="6.953370095688829E-4" />
-      <entry key="MS500" value="0.23358183672079508" />
-      <entry key="S2" value="0.6952000101363056" />
-      <entry key="S5" value="0.8650946337850011" />
-      <entry key="S10" value="0.9512609035879832" />
-      <entry key="S30" value="1.3706829955749749" />
-      <entry key="S60" value="2.196378599296113" />
-      <entry key="M2" value="4.022361382592186" />
-      <entry key="M5" value="9.7238811103578" />
-      <entry key="M10" value="20.502150567130418" />
-      <entry key="M15" value="29.89562240817177" />
-      <entry key="M30" value="46.94400718899701" />
-      <entry key="H1" value="60.40637052922074" />
-      <entry key="H2" value="68.9462778946816" />
-      <entry key="H4" value="73.76709672728705" />
-      <entry key="D1" value="78.09767783248371" />
-      <entry key="W1" value="78.87033674186581" />
+      <entry key="MS100" value="0.001449730049442431" />
+      <entry key="MS500" value="0.2705561611314287" />
+      <entry key="S2" value="0.7212407203976418" />
+      <entry key="S5" value="0.9055190635692467" />
+      <entry key="S10" value="1.2261665783481377" />
+      <entry key="S30" value="2.355264669043274" />
+      <entry key="S60" value="3.150660872772699" />
+      <entry key="M2" value="4.656656523383091" />
+      <entry key="M5" value="9.18538108382437" />
+      <entry key="M10" value="20.88615276080137" />
+      <entry key="M15" value="37.414973795911614" />
+      <entry key="M30" value="87.06077206199316" />
+      <entry key="H1" value="154.18966965020675" />
+      <entry key="H2" value="225.302335051741" />
+      <entry key="H4" value="289.45613011848417" />
+      <entry key="D1" value="377.9144457165219" />
+      <entry key="W1" value="398.3897059547666" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -155,28 +141,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Project.Unnamed.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "cidr.known.project.marker": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "master",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.sourceCode.C#",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Project.Unnamed.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.sourceCode.C#&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="Unnamed" type="DotNetProject" factoryName=".NET Project" nameIsGenerated="true">
       <option name="EXE_PATH" value="$PROJECT_DIR$/../../../../Program Files (x86)/IIS Express/iisexpress.exe" />
@@ -233,7 +219,6 @@
       <map>
         <entry key="ee877401-738e-4d45-8bc5-e0d90447f664" value="TOOL_WINDOW" />
         <entry key="13feb559-c6f0-4cb3-abc8-6ace28a6e267" value="EDITOR" />
-        <entry key="3e9c930d-7bc7-4f74-9f77-696375cbc5da" value="TOOL_WINDOW" />
       </map>
     </option>
     <option name="RECENT_FILTERS">
@@ -265,11 +250,6 @@
     <option name="TAB_STATES">
       <map>
         <entry key="13feb559-c6f0-4cb3-abc8-6ace28a6e267">
-          <value>
-            <State />
-          </value>
-        </entry>
-        <entry key="3e9c930d-7bc7-4f74-9f77-696375cbc5da">
           <value>
             <State />
           </value>
@@ -314,7 +294,9 @@
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="تمیزکاری" />
-    <option name="LAST_COMMIT_MESSAGE" value="تمیزکاری" />
+    <MESSAGE value="style: remove unused methods and namesapases" />
+    <MESSAGE value="style: remove unused mathods and namespaces" />
+    <option name="LAST_COMMIT_MESSAGE" value="style: remove unused mathods and namespaces" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

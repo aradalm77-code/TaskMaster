@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Text.RegularExpressions;
+using TaskMaster.Application.Extensions;
 using TaskMaster.Application.Interfaces;
 using TaskMaster.Domain.Entities;
 using TaskMaster.Domain.Enums;
@@ -49,6 +50,14 @@ namespace TaskMaster.Application.BaseInfo.Users
                 throw new AppException("Please select your role.");
             }
 
+            string phoneNumberPatern = @"^\+?[0-9]{7,15}$";
+            
+            string phoneNumber = req.PhoneNumber.Foramt();
+
+            if (!Regex.IsMatch(phoneNumber, phoneNumberPatern))
+                throw new AppException("the phone number format is invalid.");
+
+            
             var (role, gender) = CastEnums(req.Role, req.Gender);
 
             if (UserExists(req.UserName))
@@ -57,7 +66,7 @@ namespace TaskMaster.Application.BaseInfo.Users
             string password = hashPassword.Hash(req.Password);
 
             Person person = new Person(req.FirstName, req.LastName, req.Age, gender);
-            User user = new User(person, req.UserName, password, role);
+            User user = new User(person, req.UserName, phoneNumber, password, role);
 
             userDataAccess.Add(user);
             db.SaveChanges();

@@ -1,5 +1,4 @@
-﻿
-/* ========================================
+﻿/* ========================================
    ROOT & GLOBAL
 ======================================== */
 
@@ -168,17 +167,17 @@ a {
     width: 100%;
 }
 
-    .field.full {
-        grid-column: 1 / -1;
-    }
+.field.full {
+    grid-column: 1 / -1;
+}
 
-    .field > label {
-        display: block;
-        margin-bottom: 9px;
-        color: #dce0f2;
-        font-size: 12px;
-        font-weight: 600;
-    }
+.field > label {
+    display: block;
+    margin-bottom: 9px;
+    color: #dce0f2;
+    font-size: 12px;
+    font-weight: 600;
+}
 
 /* ========================================
    INPUTS
@@ -198,15 +197,15 @@ a {
     transition: border-color .25s, box-shadow .25s, background .25s;
 }
 
-    .input::placeholder {
-        color: #626b84;
-    }
+.input::placeholder {
+    color: #626b84;
+}
 
-    .input:focus {
-        border-color: rgba(139, 124, 255, .85);
-        background: rgba(12, 15, 28, .95);
-        box-shadow: 0 0 0 3px rgba(139, 124, 255, .12);
-    }
+.input:focus {
+    border-color: rgba(139, 124, 255, .85);
+    background: rgba(12, 15, 28, .95);
+    box-shadow: 0 0 0 3px rgba(139, 124, 255, .12);
+}
 
 /* Input wrapper */
 
@@ -215,9 +214,9 @@ a {
     width: 100%;
 }
 
-    .input-wrap .input {
-        padding-left: 40px;
-    }
+.input-wrap .input {
+    padding-left: 40px;
+}
 
 .input-icon {
     position: absolute;
@@ -250,12 +249,12 @@ a {
     -moz-appearance: textfield;
 }
 
-    .age-input::-webkit-inner-spin-button,
-    .age-input::-webkit-outer-spin-button {
-        -webkit-appearance: none;
-        appearance: none;
-        margin: 0;
-    }
+.age-input::-webkit-inner-spin-button,
+.age-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+}
 
 /* ========================================
    GENDER SECTION
@@ -304,29 +303,29 @@ a {
     transition: border-color .2s ease, background .2s ease, color .2s ease, transform .2s ease;
 }
 
-    #genderOptions > a.gender-option:hover {
-        color: var(--text);
-        border-color: rgba(139, 124, 255, .55);
-        transform: translateY(-1px);
-    }
+#genderOptions > a.gender-option:hover {
+    color: var(--text);
+    border-color: rgba(139, 124, 255, .55);
+    transform: translateY(-1px);
+}
 
-    #genderOptions > a.gender-option.active {
-        color: var(--text);
-        border-color: rgba(84, 229, 223, .75);
-        background: linear-gradient( 120deg, rgba(84, 229, 223, .12), rgba(139, 124, 255, .12) );
-        box-shadow: 0 0 0 3px rgba(84, 229, 223, .06);
-    }
+#genderOptions > a.gender-option.active {
+    color: var(--text);
+    border-color: rgba(84, 229, 223, .75);
+    background: linear-gradient( 120deg, rgba(84, 229, 223, .12), rgba(139, 124, 255, .12) );
+    box-shadow: 0 0 0 3px rgba(84, 229, 223, .06);
+}
 
-    /* Gender text */
+/* Gender text */
 
-    #genderOptions > a.gender-option > span:first-child {
-        display: inline-flex;
-        align-items: center;
-        flex: 1;
-        min-width: 0;
-        color: inherit;
-        text-decoration: none !important;
-    }
+#genderOptions > a.gender-option > span:first-child {
+    display: inline-flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none !important;
+}
 
 /* Gender check */
 
@@ -432,16 +431,16 @@ a {
     transition: border-color .25s, background .25s, transform .25s;
 }
 
-    #roleSwitch > a.role-option:hover {
-        border-color: rgba(139, 124, 255, .5);
-        transform: translateY(-2px);
-    }
+#roleSwitch > a.role-option:hover {
+    border-color: rgba(139, 124, 255, .5);
+    transform: translateY(-2px);
+}
 
-    #roleSwitch > a.role-option.active {
-        border-color: rgba(139, 124, 255, .85);
-        background: linear-gradient( 120deg, rgba(139, 124, 255, .15), rgba(84, 229, 223, .045) );
-        box-shadow: inset 0 0 20px rgba(139, 124, 255, .04);
-    }
+#roleSwitch > a.role-option.active {
+    border-color: rgba(139, 124, 255, .85);
+    background: linear-gradient( 120deg, rgba(139, 124, 255, .15), rgba(84, 229, 223, .045) );
+    box-shadow: inset 0 0 20px rgba(139, 124, 255, .04);
+}
 
 /* Role symbol */
 
@@ -472,18 +471,18 @@ a {
     min-width: 0;
 }
 
-    .role-text strong {
-        color: var(--text);
-        font-size: 12px;
-        font-weight: 700;
-        text-decoration: none !important;
-    }
+.role-text strong {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+}
 
-    .role-text small {
-        color: var(--muted);
-        font-size: 10px;
-        text-decoration: none !important;
-    }
+.role-text small {
+    color: var(--muted);
+    font-size: 10px;
+    text-decoration: none !important;
+}
 
 /* Role check */
 
@@ -519,75 +518,75 @@ a {
     margin-top: 27px;
 }
 
-    /* Save / Submit */
+/* Save / Submit */
 
-    .form-actions .submit-button {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex: 1 1 auto;
-        width: auto;
-        min-width: 0;
-        min-height: 51px;
-        margin: 0;
-        padding: 12px 18px;
-        border: 0;
-        border-radius: 12px;
-        color: #0a0c15;
-        background: linear-gradient( 100deg, var(--cyan), #a89aff );
-        box-shadow: 0 8px 25px rgba(84, 229, 223, .12);
-        font-size: 13px;
-        font-weight: 800;
-        cursor: pointer;
-        transition: transform .2s, box-shadow .2s, filter .2s;
-    }
+.form-actions .submit-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    min-height: 51px;
+    margin: 0;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 12px;
+    color: #0a0c15;
+    background: linear-gradient( 100deg, var(--cyan), #a89aff );
+    box-shadow: 0 8px 25px rgba(84, 229, 223, .12);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, filter .2s;
+}
 
-        .form-actions .submit-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(139, 124, 255, .22);
-            filter: brightness(1.06);
-        }
+.form-actions .submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(139, 124, 255, .22);
+    filter: brightness(1.06);
+}
 
-        .form-actions .submit-button:active {
-            transform: scale(.99);
-        }
+.form-actions .submit-button:active {
+    transform: scale(.99);
+}
 
-    /* Cancel */
+/* Cancel */
 
-    .form-actions .cancel-button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex: 0 0 110px;
-        width: 110px;
-        min-width: 110px;
-        min-height: 51px;
-        margin: 0;
-        padding: 12px 18px;
-        border: 1px solid rgba(139, 147, 165, .25);
-        border-radius: 12px;
-        background: transparent;
-        color: #8b93a5;
-        font-size: 13px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
-    }
+.form-actions .cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 110px;
+    width: 110px;
+    min-width: 110px;
+    min-height: 51px;
+    margin: 0;
+    padding: 12px 18px;
+    border: 1px solid rgba(139, 147, 165, .25);
+    border-radius: 12px;
+    background: transparent;
+    color: #8b93a5;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
 
-        .form-actions .cancel-button:hover {
-            background: rgba(239, 100, 100, .08);
-            color: #ef6464;
-            border-color: rgba(239, 100, 100, .4);
-        }
+.form-actions .cancel-button:hover {
+    background: rgba(239, 100, 100, .08);
+    color: #ef6464;
+    border-color: rgba(239, 100, 100, .4);
+}
 
-        .form-actions .cancel-button:active {
-            transform: scale(.97);
-        }
+.form-actions .cancel-button:active {
+    transform: scale(.97);
+}
 
-        .form-actions .cancel-button:focus-visible {
-            outline: 2px solid rgba(239, 100, 100, .65);
-            outline-offset: 3px;
-        }
+.form-actions .cancel-button:focus-visible {
+    outline: 2px solid rgba(239, 100, 100, .65);
+    outline-offset: 3px;
+}
 
 /* ========================================
    FOOTER
@@ -602,15 +601,15 @@ a {
     font-size: 12px;
 }
 
-    .footer a {
-        color: var(--cyan);
-        font-weight: 700;
-        text-decoration: none;
-    }
+.footer a {
+    color: var(--cyan);
+    font-weight: 700;
+    text-decoration: none;
+}
 
-        .footer a:hover {
-            text-decoration: underline;
-        }
+.footer a:hover {
+    text-decoration: underline;
+}
 
 .page-caption {
     display: flex;
@@ -632,15 +631,15 @@ a {
 
 
 
-    .message-close:hover {
-        color: var(--text);
-        background: rgba(255, 255, 255, .07);
-    }
+.message-close:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, .07);
+}
 
-    .message-close:focus-visible {
-        outline: 2px solid var(--message-color);
-        outline-offset: 3px;
-    }
+.message-close:focus-visible {
+    outline: 2px solid var(--message-color);
+    outline-offset: 3px;
+}
 
 /* ========================================
    ANIMATIONS
@@ -713,10 +712,10 @@ a {
         height: 33px;
     }
 
-        .message-icon svg {
-            width: 19px;
-            height: 19px;
-        }
+    .message-icon svg {
+        width: 19px;
+        height: 19px;
+    }
 
     .message-text {
         font-size: 10px;
@@ -737,11 +736,11 @@ a {
         gap: 9px;
     }
 
-        .form-actions .cancel-button {
-            flex-basis: 90px;
-            width: 90px;
-            min-width: 90px;
-        }
+    .form-actions .cancel-button {
+        flex-basis: 90px;
+        width: 90px;
+        min-width: 90px;
+    }
 }
 
 /* ========================================
@@ -760,4 +759,15 @@ a {
     .form-message {
         transform: none;
     }
+}
+
+
+/* ========================================
+   PHONE NUMBER INPUT
+======================================== */
+
+#txtPhoneNumber {
+    direction: ltr;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
 }
