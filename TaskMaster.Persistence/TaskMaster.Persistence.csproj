@@ -52,6 +52,7 @@
         <Reference Include="System.Xml"/>
     </ItemGroup>
     <ItemGroup>
+    <Compile Include="DataAccess\ExceptionDataAcces.cs" />
         <Compile Include="DataAccess\PersonDataAccess.cs"/>
         <Compile Include="DataAccess\SearchPersons.cs"/>
         <Compile Include="DataAccess\SearchUsers.cs"/>

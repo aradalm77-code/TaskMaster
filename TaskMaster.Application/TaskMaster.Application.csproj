@@ -82,6 +82,7 @@
     </ItemGroup>
     <!-- Source Files -->
     <ItemGroup>
+        <Compile Include="BaseInfo\ExceptionLog\IExceptionDataAccess.cs" />
         <Compile Include="BaseInfo\Persons\IPersonDataAccess.cs"/>
         <Compile Include="BaseInfo\Users\CreateUser.cs"/>
         <Compile Include="BaseInfo\Users\DeleteUser.cs"/>

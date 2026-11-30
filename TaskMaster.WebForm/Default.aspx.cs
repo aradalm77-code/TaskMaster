@@ -3,11 +3,12 @@ using System.Web.UI;
 using TaskMaster.Application.BaseInfo.Users;
 using TaskMaster.Domain.Exceptions;
 using TaskMaster.WebForm.Components;
-
+using TaskMaster.Application.BaseInfo.ExceptionLog;
 namespace TaskMaster.WebForm
 {
     public partial class Default : Page
     {
+        public IExceptionDataAccess exceptionDataAccess { get; set; }
         public ICreateUser CreateUser { get; set; }
 
         // Selected Gender
@@ -123,6 +124,15 @@ namespace TaskMaster.WebForm
                     ex.Message,
                     MessageControl.MessageType.Error
                 );
+            }
+            catch (Exception ex)
+            {
+                exceptionDataAccess.Save(new IExceptionDataAccess.Request
+                {
+                    Message = ex.Message,
+                    HttpStatusCode = ex.HResult,
+                    TargetSite = ex.TargetSite.Name
+                });
             }
         }
     }
