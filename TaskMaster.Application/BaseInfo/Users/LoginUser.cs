@@ -1,20 +1,18 @@
-﻿using TaskMaster.Domain.Entities;
-using TaskMaster.Domain.Exceptions;
+﻿using TaskMaster.Domain.Exceptions;
 
-namespace TaskMaster.Application.BaseInfo.Users
+namespace TaskMaster.Application.BaseInfo.Users;
+
+public class LoginUser(IHashPassword hashPassword, IUserDataAccess userDataAccess) : ILoginUser
 {
-    public class LoginUser(IHashPassword hashPassword, IUserDataAccess userDataAccess) : ILoginUser
+    public string Login(ILoginUser.Request request)
     {
-        public string Login(ILoginUser.Request request)
-        {
-            string password = hashPassword.Hash(request.Password);
+        var password = hashPassword.Hash(request.Password);
 
-            User user = userDataAccess.GetByUsername(request.Username);
+        var user = userDataAccess.GetByUsername(request.Username);
 
-            if (user is null || user.Password != password)
-                throw new AppException("Invalid username or password");
+        if (user is null || user.Password != password)
+            throw new AppException("Invalid username or password");
 
-            return user.Username;
-        }
+        return user.Username;
     }
 }

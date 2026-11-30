@@ -171,11 +171,11 @@ input {
     min-width: 0;
 }
 
-    .field label {
-        color: #dce0f2;
-        font-size: 11px;
-        font-weight: 700;
-    }
+.field label {
+    color: #dce0f2;
+    font-size: 11px;
+    font-weight: 700;
+}
 
 .input-wrap {
     position: relative;
@@ -210,19 +210,19 @@ input {
     transition: border-color .2s, box-shadow .2s, background .2s;
 }
 
-    .input::placeholder {
-        color: #626b84;
-    }
+.input::placeholder {
+    color: #626b84;
+}
 
-    .input:hover {
-        border-color: rgba(255, 255, 255, .15);
-    }
+.input:hover {
+    border-color: rgba(255, 255, 255, .15);
+}
 
-    .input:focus {
-        background: rgba(5, 8, 18, .8);
-        border-color: rgba(139, 124, 255, .8);
-        box-shadow: 0 0 0 3px rgba(139, 124, 255, .1);
-    }
+.input:focus {
+    background: rgba(5, 8, 18, .8);
+    border-color: rgba(139, 124, 255, .8);
+    box-shadow: 0 0 0 3px rgba(139, 124, 255, .1);
+}
 
 /* ========================================
    PASSWORD
@@ -243,10 +243,10 @@ input {
     transition: color .2s;
 }
 
-    .forgot-link:hover {
-        color: #a79aff;
-        text-decoration: underline;
-    }
+.forgot-link:hover {
+    color: #a79aff;
+    text-decoration: underline;
+}
 
 .password-input {
     padding-right: 48px;
@@ -268,16 +268,16 @@ input {
     transition: color .2s, background .2s;
 }
 
-    .password-toggle svg {
-        width: 19px;
-        height: 19px;
-    }
+.password-toggle svg {
+    width: 19px;
+    height: 19px;
+}
 
-    .password-toggle:hover,
-    .password-toggle.visible {
-        color: var(--cyan);
-        background: rgba(84, 229, 223, .07);
-    }
+.password-toggle:hover,
+.password-toggle.visible {
+    color: var(--cyan);
+    background: rgba(84, 229, 223, .07);
+}
 
 /* ========================================
    REMEMBER ME
@@ -299,13 +299,13 @@ input {
     cursor: pointer;
 }
 
-    .remember-checkbox input {
-        width: 15px;
-        height: 15px;
-        margin: 0;
-        accent-color: var(--cyan);
-        cursor: pointer;
-    }
+.remember-checkbox input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: var(--cyan);
+    cursor: pointer;
+}
 
 /* ========================================
    SUBMIT BUTTON
@@ -330,20 +330,20 @@ input {
     transition: transform .2s, filter .2s, box-shadow .2s;
 }
 
-    .submit-button:hover {
-        transform: translateY(-2px);
-        filter: brightness(1.07);
-        box-shadow: 0 12px 30px rgba(139, 124, 255, .2);
-    }
+.submit-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.07);
+    box-shadow: 0 12px 30px rgba(139, 124, 255, .2);
+}
 
-    .submit-button:active {
-        transform: scale(.99);
-    }
+.submit-button:active {
+    transform: scale(.99);
+}
 
-    .submit-button:focus-visible {
-        outline: 2px solid var(--cyan);
-        outline-offset: 3px;
-    }
+.submit-button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
 
 /* ========================================
    FOOTER
@@ -359,15 +359,15 @@ input {
     font-size: 11px;
 }
 
-    .footer a {
-        color: var(--cyan);
-        font-weight: 700;
-        text-decoration: none;
-    }
+.footer a {
+    color: var(--cyan);
+    font-weight: 700;
+    text-decoration: none;
+}
 
-        .footer a:hover {
-            text-decoration: underline;
-        }
+.footer a:hover {
+    text-decoration: underline;
+}
 
 /* ========================================
    PAGE CAPTION
@@ -425,9 +425,9 @@ input {
         margin-top: 29px;
     }
 
-        .heading h1 {
-            font-size: 24px;
-        }
+    .heading h1 {
+        font-size: 24px;
+    }
 }
 
 @media (max-width: 360px) {

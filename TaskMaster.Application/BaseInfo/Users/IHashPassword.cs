@@ -1,7 +1,6 @@
-﻿namespace TaskMaster.Application.BaseInfo.Users
+﻿namespace TaskMaster.Application.BaseInfo.Users;
+
+public interface IHashPassword
 {
-    public interface IHashPassword
-    {
-        public string Hash(string password);
-    }
+    public string Hash(string password);
 }

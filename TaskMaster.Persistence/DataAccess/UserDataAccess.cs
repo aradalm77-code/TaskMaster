@@ -3,48 +3,50 @@ using TaskMaster.Application.BaseInfo.Users;
 using TaskMaster.Application.Interfaces;
 using TaskMaster.Domain.Entities;
 
-namespace TaskMaster.Persistence.DataAccess
+namespace TaskMaster.Persistence.DataAccess;
+
+public class UserDataAccess(ISearchUsers searchUser, IDb _context) : IUserDataAccess
 {
-    public class UserDataAccess(ISearchUsers searchUser, IDb _context) : IUserDataAccess
+    public void Add(User user)
     {
-        public void Add(User user)
-        {
-            _context.Add<User>(user);
-        }
+        _context.Add(user);
+    }
 
-        public void Edit(User user)
-        {
-            _context.Update<User>(user);
-        }
+    public void Edit(User user)
+    {
+        _context.Update(user);
+    }
 
-        public void Remove(User user)
-        {
-            _context.Remove<User>(user);
-        }
+    public void RemoveById(int id)
+    {
+        //var hasUser = searchUser.Respond(new ISearchUsers.Request { Id = id }).Any();
 
-        public void RemoveById(int id)
-        {
-            //var hasUser = searchUser.Respond(new ISearchUsers.Request { Id = id }).Any();
+        //if (!hasUser)throw new AppException("user does not Exist");
 
-            //if (!hasUser)throw new AppException("user does not Exist");
+        // var items = searchUser.Respond();
 
-            var user = GetById(id);
+        var user = searchUser.Respond(new ISearchUsers.Request { Id = id }).SingleOrDefault();
 
+        Remove(user);
+    }
 
-            Remove(user);
-        }
-        public User GetById(int id)
-        {
-            return searchUser.Respond(new ISearchUsers.Request { Id = id }).SingleOrDefault();
-        }
-        public IQueryable<User> GetAllUsers()
-        {
-            return searchUser.Respond();
-        }
+    public User GetByUsername(string username)
+    {
+        return searchUser.Respond(new ISearchUsers.Request { Username = username }).SingleOrDefault();
+    }
 
-        public User GetByUsername(string username)
-        {
-            return searchUser.Respond(new ISearchUsers.Request { Username = username }).SingleOrDefault();
-        }
+    public void Remove(User user)
+    {
+        _context.Remove(user);
+    }
+
+    public User GetById(int id)
+    {
+        return searchUser.Respond(new ISearchUsers.Request { Id = id }).SingleOrDefault();
+    }
+
+    public IQueryable<User> GetAllUsers()
+    {
+        return searchUser.Respond();
     }
 }

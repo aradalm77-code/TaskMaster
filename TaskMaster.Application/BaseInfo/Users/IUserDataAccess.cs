@@ -1,23 +1,11 @@
-﻿using System.Linq;
-using TaskMaster.Domain.Entities;
+﻿using TaskMaster.Domain.Entities;
 
-namespace TaskMaster.Application.BaseInfo.Users
+namespace TaskMaster.Application.BaseInfo.Users;
+
+public interface IUserDataAccess
 {
-    public interface IUserDataAccess
-    {
-        void Add(User user);
-        void Remove(User user);
-        void RemoveById(int id);
-        void Edit(User user);
-        IQueryable<User> GetAllUsers();
-        User GetById(int id);
-        User GetByUsername(string username);
-        public class Request
-        {
-            public int Id { get; set; }
-            public User User { get; set; }
-            public string SearchItem { get; set; }
-            public string Username { get; set; }
-        }
-    }
+    void Add(User user);
+    void RemoveById(int id);
+    void Edit(User user);
+    User GetByUsername(string username);
 }

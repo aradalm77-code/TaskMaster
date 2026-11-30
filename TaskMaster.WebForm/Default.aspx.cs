@@ -1,25 +1,27 @@
 ﻿using System;
+using System.Web.UI;
 using TaskMaster.Application.BaseInfo.Users;
 using TaskMaster.Domain.Exceptions;
 using TaskMaster.WebForm.Components;
 
 namespace TaskMaster.WebForm
 {
-    public partial class Default : System.Web.UI.Page
+    public partial class Default : Page
     {
         public ICreateUser CreateUser { get; set; }
+
         // Selected Gender
         private string _Gender
         {
-            get { return hfGender.Value; }
-            set { hfGender.Value = value; }
+            get => hfGender.Value;
+            set => hfGender.Value = value;
         }
 
         // Selected Role
         private string _Role
         {
-            get { return hfRole.Value; }
-            set { hfRole.Value = value; }
+            get => hfRole.Value;
+            set => hfRole.Value = value;
         }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -57,13 +59,8 @@ namespace TaskMaster.WebForm
             genderoptionFemale.CssClass = "gender-option";
 
             if (_Gender == "male")
-            {
                 genderoptionMale.CssClass += " active";
-            }
-            else if (_Gender == "female")
-            {
-                genderoptionFemale.CssClass += " active";
-            }
+            else if (_Gender == "female") genderoptionFemale.CssClass += " active";
         }
 
         // -------------------------
@@ -90,13 +87,8 @@ namespace TaskMaster.WebForm
             RoleSelectDesigner.CssClass = "role-option";
 
             if (_Role == "Intern")
-            {
                 RoleSelectIntern.CssClass += " active";
-            }
-            else if (_Role == "Designer")
-            {
-                RoleSelectDesigner.CssClass += " active";
-            }
+            else if (_Role == "Designer") RoleSelectDesigner.CssClass += " active";
 
             lblRoleBadge.Text = _Role.ToUpperInvariant();
         }
@@ -108,22 +100,15 @@ namespace TaskMaster.WebForm
         {
             try
             {
-                if (txtPassword.Text != txtConfirmPassword.Text)
-                    throw new AppException("Please confirm your password correctly");
-
-                if (!int.TryParse(tboxAge.Text, out int age))
-                    throw new AppException("Age must be a valid number.");
-
-                if (string.IsNullOrWhiteSpace(txtPhoneNumber.Text))
-                    throw new AppException("Please enter a phone number");
-                ICreateUser.Req req = new ICreateUser.Req
+                var req = new ICreateUser.Req
                 {
                     FirstName = txtFirstName.Text.Trim(),
                     LastName = txtLastName.Text.Trim(),
                     UserName = txtUsername.Text.Trim(),
                     PhoneNumber = txtPhoneNumber.Text.Trim(),
                     Password = txtPassword.Text,
-                    Age = age,
+                    ConfirmPassword = txtConfirmPassword.Text,
+                    Age = tboxAge.Text,
                     Gender = _Gender,
                     Role = _Role
                 };

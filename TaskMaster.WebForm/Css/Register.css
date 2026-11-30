@@ -312,7 +312,7 @@ a {
 #genderOptions > a.gender-option.active {
     color: var(--text);
     border-color: rgba(84, 229, 223, .75);
-    background: linear-gradient( 120deg, rgba(84, 229, 223, .12), rgba(139, 124, 255, .12) );
+    background: linear-gradient(120deg, rgba(84, 229, 223, .12), rgba(139, 124, 255, .12));
     box-shadow: 0 0 0 3px rgba(84, 229, 223, .06);
 }
 
@@ -438,7 +438,7 @@ a {
 
 #roleSwitch > a.role-option.active {
     border-color: rgba(139, 124, 255, .85);
-    background: linear-gradient( 120deg, rgba(139, 124, 255, .15), rgba(84, 229, 223, .045) );
+    background: linear-gradient(120deg, rgba(139, 124, 255, .15), rgba(84, 229, 223, .045));
     box-shadow: inset 0 0 20px rgba(139, 124, 255, .04);
 }
 
@@ -533,7 +533,7 @@ a {
     border: 0;
     border-radius: 12px;
     color: #0a0c15;
-    background: linear-gradient( 100deg, var(--cyan), #a89aff );
+    background: linear-gradient(100deg, var(--cyan), #a89aff);
     box-shadow: 0 8px 25px rgba(84, 229, 223, .12);
     font-size: 13px;
     font-weight: 800;
@@ -628,7 +628,6 @@ a {
     background: var(--cyan);
     box-shadow: 0 0 12px var(--cyan);
 }
-
 
 
 .message-close:hover {

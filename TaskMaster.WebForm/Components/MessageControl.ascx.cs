@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Web.UI;
 
 namespace TaskMaster.WebForm.Components
@@ -19,7 +18,7 @@ namespace TaskMaster.WebForm.Components
 
         public void ShowMessage(string message, MessageType type)
         {
-            string typeName = type.ToString().ToLowerInvariant();
+            var typeName = type.ToString().ToLowerInvariant();
 
             litMessageTitle.Text = GetTitle(type);
             litMessageText.Text = Server.HtmlEncode(message);
@@ -27,9 +26,10 @@ namespace TaskMaster.WebForm.Components
             formMessage.Attributes["class"] =
                 $"form-message {typeName} active";
         }
+
         public void HideMessage()
         {
-            string currentClass =
+            var currentClass =
                 formMessage.Attributes["class"] ?? "form-message";
 
             currentClass = currentClass.Replace(" active", "");
@@ -54,6 +54,7 @@ namespace TaskMaster.WebForm.Components
                     return "Message";
             }
         }
+
         protected void btnClose_Click(object sender, EventArgs e)
         {
             HideMessage();

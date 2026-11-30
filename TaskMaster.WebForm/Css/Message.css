@@ -1,5 +1,4 @@
-﻿
-/* ========================================
+﻿/* ========================================
    FORM MESSAGE
 ======================================== */
 
@@ -31,34 +30,34 @@
     transition: opacity .3s ease, transform .35s cubic-bezier(.2, .8, .2, 1), visibility .3s ease;
 }
 
-    /* Visible */
+/* Visible */
 
-    .form-message.active {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: translateY(0);
-    }
+.form-message.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
 
-    /* Message types */
+/* Message types */
 
-    .form-message.success {
-        --message-color: #54e5df;
-        --message-bg: rgba(84, 229, 223, .07);
-        --message-border: rgba(84, 229, 223, .3);
-    }
+.form-message.success {
+    --message-color: #54e5df;
+    --message-bg: rgba(84, 229, 223, .07);
+    --message-border: rgba(84, 229, 223, .3);
+}
 
-    .form-message.error {
-        --message-color: #ff718b;
-        --message-bg: rgba(255, 113, 139, .07);
-        --message-border: rgba(255, 113, 139, .3);
-    }
+.form-message.error {
+    --message-color: #ff718b;
+    --message-bg: rgba(255, 113, 139, .07);
+    --message-border: rgba(255, 113, 139, .3);
+}
 
-    .form-message.warning {
-        --message-color: #ffc66d;
-        --message-bg: rgba(255, 198, 109, .07);
-        --message-border: rgba(255, 198, 109, .3);
-    }
+.form-message.warning {
+    --message-color: #ffc66d;
+    --message-bg: rgba(255, 198, 109, .07);
+    --message-border: rgba(255, 198, 109, .3);
+}
 
 /* Message icon */
 
@@ -74,11 +73,11 @@
     border-radius: 11px;
 }
 
-    .message-icon svg {
-        display: none;
-        width: 21px;
-        height: 21px;
-    }
+.message-icon svg {
+    display: none;
+    width: 21px;
+    height: 21px;
+}
 
 .form-message.success .icon-success,
 .form-message.error .icon-error,
@@ -128,10 +127,10 @@
     transition: color .2s, background .2s;
 }
 
-    .message-close:hover {
-        color: var(--text);
-        background: rgba(255, 255, 255, .07);
-    }
+.message-close:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, .07);
+}
 
 /* Responsive */
 
@@ -142,9 +141,9 @@
         transform: translate(50%, -18px);
     }
 
-        .form-message.active {
-            transform: translate(50%, 0);
-        }
+    .form-message.active {
+        transform: translate(50%, 0);
+    }
 }
 
 /* Accessibility */
@@ -187,34 +186,34 @@
     transition: opacity .3s ease, transform .35s cubic-bezier(.2, .8, .2, 1), visibility .3s ease;
 }
 
-    /* Visible */
+/* Visible */
 
-    .form-message.active {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: translateY(0);
-    }
+.form-message.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
 
-    /* Message types */
+/* Message types */
 
-    .form-message.success {
-        --message-color: #54e5df;
-        --message-bg: rgba(84, 229, 223, .07);
-        --message-border: rgba(84, 229, 223, .3);
-    }
+.form-message.success {
+    --message-color: #54e5df;
+    --message-bg: rgba(84, 229, 223, .07);
+    --message-border: rgba(84, 229, 223, .3);
+}
 
-    .form-message.error {
-        --message-color: #ff718b;
-        --message-bg: rgba(255, 113, 139, .07);
-        --message-border: rgba(255, 113, 139, .3);
-    }
+.form-message.error {
+    --message-color: #ff718b;
+    --message-bg: rgba(255, 113, 139, .07);
+    --message-border: rgba(255, 113, 139, .3);
+}
 
-    .form-message.warning {
-        --message-color: #ffc66d;
-        --message-bg: rgba(255, 198, 109, .07);
-        --message-border: rgba(255, 198, 109, .3);
-    }
+.form-message.warning {
+    --message-color: #ffc66d;
+    --message-bg: rgba(255, 198, 109, .07);
+    --message-border: rgba(255, 198, 109, .3);
+}
 
 /* Message icon */
 
@@ -230,11 +229,11 @@
     border-radius: 11px;
 }
 
-    .message-icon svg {
-        display: none;
-        width: 21px;
-        height: 21px;
-    }
+.message-icon svg {
+    display: none;
+    width: 21px;
+    height: 21px;
+}
 
 .form-message.success .icon-success,
 .form-message.error .icon-error,
@@ -284,10 +283,10 @@
     transition: color .2s, background .2s;
 }
 
-    .message-close:hover {
-        color: var(--text);
-        background: rgba(255, 255, 255, .07);
-    }
+.message-close:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, .07);
+}
 
 /* Responsive */
 
@@ -298,9 +297,9 @@
         transform: translate(50%, -18px);
     }
 
-        .form-message.active {
-            transform: translate(50%, 0);
-        }
+    .form-message.active {
+        transform: translate(50%, 0);
+    }
 }
 
 /* Accessibility */

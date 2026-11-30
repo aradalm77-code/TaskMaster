@@ -1,12 +1,12 @@
-﻿namespace TaskMaster.Application.BaseInfo.Users
+﻿namespace TaskMaster.Application.BaseInfo.Users;
+
+public interface ILoginUser
 {
-    public interface ILoginUser
+    string Login(Request request);
+
+    public class Request
     {
-        string Login(Request request);
-        public class Request
-        {
-            public string Username { get; set; }
-            public string Password { get; set; }
-        }
+        public string Username { get; set; }
+        public string Password { get; set; }
     }
 }

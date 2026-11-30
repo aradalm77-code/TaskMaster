@@ -1,43 +1,46 @@
 ﻿using System;
 using System.Linq;
+using System.Web.UI;
 using TaskMaster.Application.BaseInfo.Users;
 using TaskMaster.Domain.Entities;
 using TaskMaster.Domain.Enums;
 
 namespace TaskMaster.WebForm
 {
-    public partial class EditUser : System.Web.UI.Page
+    public partial class EditUser : Page
     {
         public IUpdateUser editUser { get; set; }
+
         public ISearchUsers searchUsers { get; set; }
+
         // Selected Gender
         private string _Gender
         {
-            get { return hfGender.Value; }
-            set { hfGender.Value = value; }
+            get => hfGender.Value;
+            set => hfGender.Value = value;
         }
 
         // Selected Role
         private string _Role
         {
-            get { return hfRole.Value; }
-            set { hfRole.Value = value; }
+            get => hfRole.Value;
+            set => hfRole.Value = value;
         }
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                string id = Request.QueryString["id"];
+                var id = Request.QueryString["id"];
                 var item = searchUsers.Respond(new ISearchUsers.Request { Id = Convert.ToInt32(id) }).Select(i => new
-                {
-                    i.Person.FirstName,
-                    i.Person.LastName,
-                    i.Username,
-                    i.Person.Age,
-                    i.Person.Gender,
-                    i.Role
-                }
+                    {
+                        i.Person.FirstName,
+                        i.Person.LastName,
+                        i.Username,
+                        i.Person.Age,
+                        i.Person.Gender,
+                        i.Role
+                    }
                 ).SingleOrDefault();
 
                 if (item != null)
@@ -78,13 +81,8 @@ namespace TaskMaster.WebForm
             genderoptionFemale.CssClass = "gender-option";
 
             if (_Gender == "male")
-            {
                 genderoptionMale.CssClass += " active";
-            }
-            else if (_Gender == "female")
-            {
-                genderoptionFemale.CssClass += " active";
-            }
+            else if (_Gender == "female") genderoptionFemale.CssClass += " active";
         }
 
         // -------------------------
@@ -111,35 +109,31 @@ namespace TaskMaster.WebForm
             RoleSelectDesigner.CssClass = "role-option";
 
             if (_Role == "Intern")
-            {
                 RoleSelectIntern.CssClass += " active";
-            }
-            else if (_Role == "Designer")
-            {
-                RoleSelectDesigner.CssClass += " active";
-            }
+            else if (_Role == "Designer") RoleSelectDesigner.CssClass += " active";
 
             lblRoleBadge.Text = _Role.ToUpperInvariant();
         }
+
         public void btnSave_Click(object sender, EventArgs e)
         {
-            string firstName = txtFirstName.Text.Trim();
-            string lastName = txtLastName.Text.Trim();
-            string username = txtUsername.Text.Trim();
-            string password = txtPassword.Text.Trim();
-            string gender = _Gender;
-            string role = _Role;
-            string ageText = tboxAge.Text.Trim();
+            var firstName = txtFirstName.Text.Trim();
+            var lastName = txtLastName.Text.Trim();
+            var username = txtUsername.Text.Trim();
+            var password = txtPassword.Text.Trim();
+            var gender = _Gender;
+            var role = _Role;
+            var ageText = tboxAge.Text.Trim();
 
 
-            Person person = new Person
+            var person = new Person
             {
                 FirstName = firstName,
                 LastName = lastName,
                 Gender = gender == "male" ? PersonGender.Gender.Male : PersonGender.Gender.Female,
-                Age = int.TryParse(ageText, out int age) ? age : 0
+                Age = int.TryParse(ageText, out var age) ? age : 0
             };
-            User user = new User
+            var user = new User
             {
                 Id = Convert.ToInt32(Request.QueryString["id"]),
                 Username = username,
@@ -152,6 +146,5 @@ namespace TaskMaster.WebForm
 
             Response.Redirect("Users.aspx");
         }
-
     }
 }

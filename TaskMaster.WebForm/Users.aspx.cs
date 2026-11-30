@@ -1,47 +1,42 @@
 ﻿using System;
 using System.Linq;
-using System.Web;
+using System.Web.UI;
 using System.Web.UI.WebControls;
-using TaskMaster.Application.BaseInfo.Persons;
 using TaskMaster.Application.BaseInfo.Users;
 using TaskMaster.Domain.Entities;
+using TaskMaster.WebForm.Components;
 
 namespace TaskMaster.WebForm
 {
-    public partial class Users : System.Web.UI.Page
+    public partial class Users : Page
     {
+        // Page size
+        private const int PageSize = 6;
         public ISearchUsers SearchUser { get; set; }
 
         public int CurrentPageNumber
         {
-            get
-            {
-                return ViewState["CurrentPageNumber"] != null
+            get =>
+                ViewState["CurrentPageNumber"] != null
                     ? (int)ViewState["CurrentPageNumber"]
                     : 0;
-            }
-            set { ViewState["CurrentPageNumber"] = value; }
+            set => ViewState["CurrentPageNumber"] = value;
         }
 
         private int Totalpages
         {
-            get
-            {
-                return ViewState["Totalpages"] != null
+            get =>
+                ViewState["Totalpages"] != null
                     ? (int)ViewState["Totalpages"]
                     : 0;
-            }
-            set { ViewState["Totalpages"] = value; }
+            set => ViewState["Totalpages"] = value;
         }
-
-        // Page size
-        private const int PageSize = 6;
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (IsPostBack) return;
 
-            HttpCookie username = Request.Cookies["Username"];
+            var username = Request.Cookies["Username"];
 
             //if (username is null) Response.Redirect("./Login.aspx");
             CurrentPageNumber = 0;
@@ -58,13 +53,13 @@ namespace TaskMaster.WebForm
         {
             var request = new ISearchUsers.Request
             {
-                SearchItem = txtSearch.Text.Trim(),
+                SearchItem = txtSearch.Text.Trim()
             };
 
             var result = SearchUser.Respond(request);
 
-            int totalItems = result.Count();
-            int totalPages = (int)Math.Ceiling((double)totalItems / PageSize);
+            var totalItems = result.Count();
+            var totalPages = (int)Math.Ceiling((double)totalItems / PageSize);
 
             result = result.OrderBy(u => u.Id)
                 .Skip(CurrentPageNumber * PageSize)
@@ -78,17 +73,13 @@ namespace TaskMaster.WebForm
             }
             else
             {
-                if (CurrentPageNumber >= Totalpages)
-                {
-                    CurrentPageNumber = Totalpages - 1;
-                }
+                if (CurrentPageNumber >= Totalpages) CurrentPageNumber = Totalpages - 1;
             }
 
             var items = result
                 .Select(user => new
                 {
-                    User = user,
-                    Person = user.Person
+                    User = user, user.Person
                 })
                 .ToList();
 
@@ -117,9 +108,7 @@ namespace TaskMaster.WebForm
         {
             if (e.Item.ItemType != ListItemType.Item &&
                 e.Item.ItemType != ListItemType.AlternatingItem)
-            {
                 return;
-            }
 
             dynamic data = e.Item.DataItem;
 
@@ -127,12 +116,9 @@ namespace TaskMaster.WebForm
             Person person = data.Person;
 
             var component = e.Item.FindControl("UserItem")
-                as Components.UserItem;
+                as UserItem;
 
-            if (component == null || user == null || person == null)
-            {
-                return;
-            }
+            if (component == null || user == null || person == null) return;
 
             component.SetUser(user, person);
         }
@@ -140,10 +126,7 @@ namespace TaskMaster.WebForm
         // Next page
         protected void btnNextPage_Click(object sender, EventArgs e)
         {
-            if (CurrentPageNumber >= Totalpages - 1)
-            {
-                return;
-            }
+            if (CurrentPageNumber >= Totalpages - 1) return;
 
             CurrentPageNumber++;
 
@@ -153,10 +136,7 @@ namespace TaskMaster.WebForm
         // Previous page
         protected void btnPreviousPage_Click(object sender, EventArgs e)
         {
-            if (CurrentPageNumber <= 0)
-            {
-                return;
-            }
+            if (CurrentPageNumber <= 0) return;
 
             CurrentPageNumber--;
 
