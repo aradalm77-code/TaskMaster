@@ -38,9 +38,7 @@ public class UpdateUser(
             throw new Exception("Your age must be between 9 and 80");
 
         if (string.IsNullOrEmpty(request.User.Role.ToString())) throw new ArgumentException("Please select your role.");
-
-        var users = searchUsers.Respond();
-        var persons = searchPersons.Respond();
+        
 
         var user = searchUsers.Respond(new ISearchUsers.Request { Id = request.User.Id }).SingleOrDefault();
         var person = searchPersons.Respond(new ISearchPersons.Request { Id = request.Person.Id }).SingleOrDefault();

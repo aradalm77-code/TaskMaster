@@ -14,22 +14,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3b3c53e5-d062-4347-9da9-37737ce890a0" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/TaskMaster.Application/Extensions/ForamtPhoneNumber.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TaskMaster Entity final/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TaskMaster Entity final/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/CreateUser.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/CreateUser.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/ICreateUser.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/ICreateUser.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/ISearchUsers.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/ISearchUsers.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Application/TaskMaster.Application.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Application/TaskMaster.Application.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Domain/Entities/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Domain/Entities/User.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/SearchUsers.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/SearchUsers.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/UserDataAccess.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Persistence/DataAccess/UserDataAccess.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.Persistence/DataBaseContext/DataBaseContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Persistence/DataBaseContext/DataBaseContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.WebForm/Css/Register.css" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.WebForm/Css/Register.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.WebForm/Default.aspx" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.WebForm/Default.aspx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.WebForm/Default.aspx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.WebForm/Default.aspx.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.WebForm/Default.aspx.designer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.WebForm/Default.aspx.designer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.WebForm/EditUser.aspx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.WebForm/EditUser.aspx.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaskMaster.WebForm/Users.aspx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.WebForm/Users.aspx.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/UpdateUser.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaskMaster.Application/BaseInfo/Users/UpdateUser.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -64,6 +50,7 @@
 }</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/aae07d6fa6344403897890627173b85c573538/bb/eed78b8d/String.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/TaskMaster.Application/Extensions/FilterById.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
@@ -72,61 +59,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="6.741161433725674E-104" />
-      <entry key="MS500" value="4.036179641440616E-21" />
-      <entry key="S2" value="1.3404075821963775E-5" />
-      <entry key="S5" value="0.017041604733962108" />
-      <entry key="S10" value="0.184616224526379" />
-      <entry key="S30" value="0.9042141492173613" />
-      <entry key="S60" value="1.3698298614556446" />
-      <entry key="M2" value="1.8644085316188377" />
-      <entry key="M5" value="3.3329148174218926" />
-      <entry key="M10" value="10.867765796150785" />
-      <entry key="M15" value="23.39517939108582" />
-      <entry key="M30" value="62.92024323757528" />
-      <entry key="H1" value="116.972476488754" />
-      <entry key="H2" value="175.02592773459625" />
-      <entry key="H4" value="228.6356624278609" />
-      <entry key="D1" value="304.1860828760961" />
-      <entry key="W1" value="321.8746790536182" />
+      <entry key="MS100" value="4.656750165764973E-11" />
+      <entry key="MS500" value="0.011619444217994277" />
+      <entry key="S2" value="0.6281036572145674" />
+      <entry key="S5" value="2.3637715333735394" />
+      <entry key="S10" value="5.339046686507852" />
+      <entry key="S30" value="11.703460311118508" />
+      <entry key="S60" value="14.95669813491928" />
+      <entry key="M2" value="18.5101345445492" />
+      <entry key="M5" value="29.70344888749173" />
+      <entry key="M10" value="48.83559088693547" />
+      <entry key="M15" value="65.66452924203887" />
+      <entry key="M30" value="105.58578584061156" />
+      <entry key="H1" value="168.0327222979962" />
+      <entry key="H2" value="252.9367509070858" />
+      <entry key="H4" value="340.918802918935" />
+      <entry key="D1" value="474.5033488117046" />
+      <entry key="W1" value="507.17510829791064" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000221244328746" />
-      <entry key="S5" value="1.0137388018159248" />
-      <entry key="S10" value="1.1172126350912441" />
-      <entry key="S30" value="1.4907152138804167" />
-      <entry key="S60" value="1.8069516695992167" />
-      <entry key="M2" value="2.816062732060297" />
-      <entry key="M5" value="5.8772826606156725" />
-      <entry key="M10" value="10.046791016198636" />
-      <entry key="M15" value="14.050575641834799" />
-      <entry key="M30" value="24.171175145776086" />
-      <entry key="H1" value="37.242484109941145" />
-      <entry key="H2" value="50.29427703262565" />
-      <entry key="H4" value="60.83165514412354" />
-      <entry key="D1" value="73.73071747235277" />
-      <entry key="W1" value="76.51537896184043" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0000000004276492" />
+      <entry key="S30" value="1.0026650476781591" />
+      <entry key="S60" value="1.1553689954740332" />
+      <entry key="M2" value="2.593778586297855" />
+      <entry key="M5" value="11.104479971077037" />
+      <entry key="M10" value="27.188609646540712" />
+      <entry key="M15" value="41.78436622361126" />
+      <entry key="M30" value="73.19413945896315" />
+      <entry key="H1" value="108.36277682979153" />
+      <entry key="H2" value="142.60769472228557" />
+      <entry key="H4" value="170.519840494389" />
+      <entry key="D1" value="205.13510271039536" />
+      <entry key="W1" value="212.68332448328968" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.001449730049442431" />
-      <entry key="MS500" value="0.2705561611314287" />
-      <entry key="S2" value="0.7212407203976418" />
-      <entry key="S5" value="0.9055190635692467" />
-      <entry key="S10" value="1.2261665783481377" />
-      <entry key="S30" value="2.355264669043274" />
-      <entry key="S60" value="3.150660872772699" />
-      <entry key="M2" value="4.656656523383091" />
-      <entry key="M5" value="9.18538108382437" />
-      <entry key="M10" value="20.88615276080137" />
-      <entry key="M15" value="37.414973795911614" />
-      <entry key="M30" value="87.06077206199316" />
-      <entry key="H1" value="154.18966965020675" />
-      <entry key="H2" value="225.302335051741" />
-      <entry key="H4" value="289.45613011848417" />
-      <entry key="D1" value="377.9144457165219" />
-      <entry key="W1" value="398.3897059547666" />
+      <entry key="MS100" value="7.854819675906357E-7" />
+      <entry key="MS500" value="0.07164025595854014" />
+      <entry key="S2" value="1.1219708602597145" />
+      <entry key="S5" value="3.114966872936595" />
+      <entry key="S10" value="6.200796662836487" />
+      <entry key="S30" value="12.653423310116274" />
+      <entry key="S60" value="16.07987867489658" />
+      <entry key="M2" value="21.06002875684341" />
+      <entry key="M5" value="40.72561134935605" />
+      <entry key="M10" value="75.92924021629145" />
+      <entry key="M15" value="107.355126890563" />
+      <entry key="M30" value="178.70072073991696" />
+      <entry key="H1" value="276.3366338514504" />
+      <entry key="H2" value="395.50458258275023" />
+      <entry key="H4" value="511.4140358133582" />
+      <entry key="D1" value="679.6332962999568" />
+      <entry key="W1" value="719.857661759851" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -296,7 +283,9 @@
     <MESSAGE value="تمیزکاری" />
     <MESSAGE value="style: remove unused methods and namesapases" />
     <MESSAGE value="style: remove unused mathods and namespaces" />
-    <option name="LAST_COMMIT_MESSAGE" value="style: remove unused mathods and namespaces" />
+    <MESSAGE value="feat: adding phone number to the register page and formating it" />
+    <MESSAGE value="refactor: changing the way of filtering by Id&#10;&#10;feat: add extenstion of FilterById" />
+    <option name="LAST_COMMIT_MESSAGE" value="refactor: changing the way of filtering by Id&#10;&#10;feat: add extenstion of FilterById" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
