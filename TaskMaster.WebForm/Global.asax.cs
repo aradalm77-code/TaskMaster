@@ -1,7 +1,9 @@
-﻿using System;
-using System.Web;
-using Autofac;
+﻿using Autofac;
 using Autofac.Integration.Web;
+using System;
+using System.Diagnostics;
+using System.Web;
+using TaskMaster.Application.BaseInfo.ExceptionLogs;
 using TaskMaster.Application.BaseInfo.Persons;
 using TaskMaster.Application.BaseInfo.Users;
 using TaskMaster.Application.Interfaces;
@@ -19,6 +21,14 @@ namespace TaskMaster.WebForm
         protected void Application_Start(object sender, EventArgs e)
         {
             var builder = new ContainerBuilder();
+            builder.RegisterType<CreateLog>()
+                .As<ICreateLog>()
+                .InstancePerLifetimeScope();
+
+            builder.RegisterType<ExceptionDataAccess>()
+                .As<IExceptionDataAccess>()
+                .InstancePerLifetimeScope();
+
             builder.RegisterType<HashPassword>()
                 .As<IHashPassword>()
                 .InstancePerLifetimeScope();
@@ -76,6 +86,37 @@ namespace TaskMaster.WebForm
 
         protected void Application_Error(object sender, EventArgs e)
         {
+            var context = HttpContext.Current;
+            var exception = Server.GetLastError();
+
+            if (exception is null || context is null) return;
+            try
+            {
+                var createLog = ContainerProvider.RequestLifetime.Resolve<ICreateLog>();
+
+                var userIdCookie = context.Request.Cookies["UserId"];
+
+                int? userId = null;
+
+                if (userIdCookie != null &&
+                    int.TryParse(userIdCookie.Value, out int parsedUserId))
+                {
+                    userId = parsedUserId;
+                }
+
+                createLog.Create(new ICreateLog.Request
+                {
+                    UserId = userId,
+                    Description = exception.Message,
+                    HttpStatusCode = exception.HResult,
+                    TargetSite = exception.TargetSite.Name,
+                    StackTrace = exception.StackTrace,
+                });
+            }
+            catch (Exception ex)
+            {
+                Trace.TraceError($"Failed to save application error log: {ex}");
+            }
         }
 
         protected void Session_End(object sender, EventArgs e)

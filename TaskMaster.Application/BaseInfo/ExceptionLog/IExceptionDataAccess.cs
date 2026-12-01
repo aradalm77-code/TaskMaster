@@ -1,17 +1,9 @@
-using System;
 using TaskMaster.Domain.Entities;
 
-namespace TaskMaster.Application.BaseInfo.ExceptionLog
+namespace TaskMaster.Application.BaseInfo.ExceptionLogs
 {
     public interface IExceptionDataAccess
     {
-        void Save(Request request);
-
-        class Request
-        {
-            public string Message { get; set; }
-            public string TargetSite { get; set; }
-            public int HttpStatusCode { get; set; }
-        }
+        void Save(ExceptionLog log);
     }
 }

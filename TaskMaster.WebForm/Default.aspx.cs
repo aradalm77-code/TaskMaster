@@ -1,25 +1,25 @@
 ﻿using System;
+using System.Web;
 using System.Web.UI;
 using TaskMaster.Application.BaseInfo.Users;
+using TaskMaster.Domain.Entities;
 using TaskMaster.Domain.Exceptions;
 using TaskMaster.WebForm.Components;
-using TaskMaster.Application.BaseInfo.ExceptionLog;
 namespace TaskMaster.WebForm
 {
     public partial class Default : Page
     {
-        public IExceptionDataAccess exceptionDataAccess { get; set; }
         public ICreateUser CreateUser { get; set; }
 
         // Selected Gender
-        private string _Gender
+        private string _gender
         {
             get => hfGender.Value;
             set => hfGender.Value = value;
         }
 
         // Selected Role
-        private string _Role
+        private string _role
         {
             get => hfRole.Value;
             set => hfRole.Value = value;
@@ -29,8 +29,9 @@ namespace TaskMaster.WebForm
         {
             if (!IsPostBack)
             {
-                _Gender = string.Empty;
-                _Role = "Intern";
+                throw new Exception();
+                _gender = string.Empty;
+                _role = "Intern";
 
                 UpdateGenderSelection();
                 UpdateRoleSelection();
@@ -42,14 +43,14 @@ namespace TaskMaster.WebForm
         // -------------------------
         protected void SelectMaleGender(object sender, EventArgs e)
         {
-            _Gender = "male";
+            _gender = "male";
 
             UpdateGenderSelection();
         }
 
         protected void SelectFemaleGender(object sender, EventArgs e)
         {
-            _Gender = "female";
+            _gender = "female";
 
             UpdateGenderSelection();
         }
@@ -59,9 +60,9 @@ namespace TaskMaster.WebForm
             genderoptionMale.CssClass = "gender-option";
             genderoptionFemale.CssClass = "gender-option";
 
-            if (_Gender == "male")
+            if (_gender == "male")
                 genderoptionMale.CssClass += " active";
-            else if (_Gender == "female") genderoptionFemale.CssClass += " active";
+            else if (_gender == "female") genderoptionFemale.CssClass += " active";
         }
 
         // -------------------------
@@ -70,14 +71,14 @@ namespace TaskMaster.WebForm
 
         protected void SelectRoleIntern(object sender, EventArgs e)
         {
-            _Role = "Intern";
+            _role = "Intern";
 
             UpdateRoleSelection();
         }
 
         protected void SelectRoleDesigner(object sender, EventArgs e)
         {
-            _Role = "Designer";
+            _role = "Designer";
 
             UpdateRoleSelection();
         }
@@ -87,11 +88,11 @@ namespace TaskMaster.WebForm
             RoleSelectIntern.CssClass = "role-option";
             RoleSelectDesigner.CssClass = "role-option";
 
-            if (_Role == "Intern")
+            if (_role == "Intern")
                 RoleSelectIntern.CssClass += " active";
-            else if (_Role == "Designer") RoleSelectDesigner.CssClass += " active";
+            else if (_role == "Designer") RoleSelectDesigner.CssClass += " active";
 
-            lblRoleBadge.Text = _Role.ToUpperInvariant();
+            lblRoleBadge.Text = _role.ToUpperInvariant();
         }
 
         // -------------------------
@@ -110,11 +111,17 @@ namespace TaskMaster.WebForm
                     Password = txtPassword.Text,
                     ConfirmPassword = txtConfirmPassword.Text,
                     Age = tboxAge.Text,
-                    Gender = _Gender,
-                    Role = _Role
+                    Gender = _gender,
+                    Role = _role
                 };
 
-                CreateUser.UserRegister(req);
+                User user = CreateUser.UserRegister(req);
+
+                var cookie = new HttpCookie("UserId");
+
+                cookie.Value = user.Id.ToString();
+
+                Response.Cookies.Add(cookie);
 
                 Response.Redirect("./Users.aspx");
             }
@@ -124,15 +131,6 @@ namespace TaskMaster.WebForm
                     ex.Message,
                     MessageControl.MessageType.Error
                 );
-            }
-            catch (Exception ex)
-            {
-                exceptionDataAccess.Save(new IExceptionDataAccess.Request
-                {
-                    Message = ex.Message,
-                    HttpStatusCode = ex.HResult,
-                    TargetSite = ex.TargetSite.Name
-                });
             }
         }
     }

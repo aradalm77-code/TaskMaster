@@ -4,19 +4,16 @@ namespace TaskMaster.Application.Extensions;
 
 public static class FormatPhoneNumber
 {
-    private static readonly string _patern = @"^[^+]+$";
+    private static readonly string _patern = @"^[^0-9]+$";
 
     public static string ForamtPhoneNumber(this string phoneNumber)
     {
         var _phoneNumber = "";
-
-        var phoneNumberParts = phoneNumber.Split(' ');
-
-        foreach (var number in phoneNumberParts)
+        phoneNumber.Replace(" ", "");
+        foreach (var number in phoneNumber)
         {
-            var isEmpty = string.IsNullOrWhiteSpace(number);
 
-            if (isEmpty || Regex.IsMatch(number, _patern)) continue;
+            if (Regex.IsMatch(number.ToString(), _patern)) continue;
 
             _phoneNumber += number;
         }

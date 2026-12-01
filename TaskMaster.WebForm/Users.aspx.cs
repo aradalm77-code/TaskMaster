@@ -35,10 +35,10 @@ namespace TaskMaster.WebForm
         protected void Page_Load(object sender, EventArgs e)
         {
             if (IsPostBack) return;
+            var username = Request.Cookies["UserId"];
+            throw new ArgumentException("test");
 
-            var username = Request.Cookies["Username"];
-
-            //if (username is null) Response.Redirect("./Login.aspx");
+            if (username is null) Response.Redirect("./Login.aspx");
             CurrentPageNumber = 0;
             LoadUsers();
         }
@@ -79,7 +79,8 @@ namespace TaskMaster.WebForm
             var items = result
                 .Select(user => new
                 {
-                    User = user, user.Person
+                    User = user,
+                    user.Person
                 })
                 .ToList();
 

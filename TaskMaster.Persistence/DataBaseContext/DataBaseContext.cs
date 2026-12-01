@@ -42,6 +42,8 @@ public class DataBaseContext() : DbContext("name=DefaultConnection"), IDb
     protected override void OnModelCreating(DbModelBuilder modelBuilder)
     {
         modelBuilder.Configurations.Add(new UserConfiguration());
+        modelBuilder.Configurations.Add(new PersonConfiguration());
+        modelBuilder.Configurations.Add(new ExceptionLogConfiguration());
         base.OnModelCreating(modelBuilder);
     }
 }

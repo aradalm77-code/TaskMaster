@@ -33,14 +33,14 @@ namespace TaskMaster.WebForm
             {
                 var id = Request.QueryString["id"];
                 var item = searchUsers.Respond(new ISearchUsers.Request { Id = Convert.ToInt32(id) }).Select(i => new
-                    {
-                        i.Person.FirstName,
-                        i.Person.LastName,
-                        i.Username,
-                        i.Person.Age,
-                        i.Person.Gender,
-                        i.Role
-                    }
+                {
+                    i.Person.FirstName,
+                    i.Person.LastName,
+                    i.Username,
+                    i.Person.Age,
+                    i.Person.Gender,
+                    i.Role
+                }
                 ).SingleOrDefault();
 
                 if (item != null)

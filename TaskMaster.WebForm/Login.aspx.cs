@@ -30,7 +30,7 @@ namespace TaskMaster.WebForm
                     Username = txtUsername.Text,
                     Password = txtPassword.Text
                 });
-                var cookie = new HttpCookie("Username");
+                var cookie = new HttpCookie("UserId");
 
                 cookie.Value = username;
 
