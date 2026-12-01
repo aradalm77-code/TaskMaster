@@ -21,6 +21,10 @@ namespace TaskMaster.WebForm
         protected void Application_Start(object sender, EventArgs e)
         {
             var builder = new ContainerBuilder();
+            builder.RegisterType<GetLogs>()
+                .As<IGetLogs>()
+                .InstancePerLifetimeScope();
+
             builder.RegisterType<CreateLog>()
                 .As<ICreateLog>()
                 .InstancePerLifetimeScope();
@@ -108,7 +112,7 @@ namespace TaskMaster.WebForm
                 {
                     UserId = userId,
                     Description = exception.Message,
-                    HttpStatusCode = exception.HResult,
+                    HttpStatusCode = exception is HttpException httpException ? httpException.GetHttpCode() : 0,
                     TargetSite = exception.TargetSite.Name,
                     StackTrace = exception.StackTrace,
                 });
