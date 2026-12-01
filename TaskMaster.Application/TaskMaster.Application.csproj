@@ -82,13 +82,13 @@
   </ItemGroup>
   <!-- Source Files -->
   <ItemGroup>
-    <Compile Include="BaseInfo\ExceptionLog\CreateLog.cs" />
-    <Compile Include="BaseInfo\ExceptionLog\GetLogById.cs" />
-    <Compile Include="BaseInfo\ExceptionLog\GetLogs.cs" />
-    <Compile Include="BaseInfo\ExceptionLog\ICreateLog.cs" />
-    <Compile Include="BaseInfo\ExceptionLog\IExceptionDataAccess.cs" />
-    <Compile Include="BaseInfo\ExceptionLog\IGetLogById.cs" />
-    <Compile Include="BaseInfo\ExceptionLog\IGetLogs.cs" />
+    <Compile Include="BaseInfo\ExceptionLogs\CreateLog.cs" />
+    <Compile Include="BaseInfo\ExceptionLogs\GetLogById.cs" />
+    <Compile Include="BaseInfo\ExceptionLogs\GetLogs.cs" />
+    <Compile Include="BaseInfo\ExceptionLogs\ICreateLog.cs" />
+    <Compile Include="BaseInfo\ExceptionLogs\IExceptionDataAccess.cs" />
+    <Compile Include="BaseInfo\ExceptionLogs\IGetLogById.cs" />
+    <Compile Include="BaseInfo\ExceptionLogs\IGetLogs.cs" />
     <Compile Include="BaseInfo\Persons\IPersonDataAccess.cs" />
     <Compile Include="BaseInfo\Users\CreateUser.cs" />
     <Compile Include="BaseInfo\Users\DeleteUser.cs" />
