@@ -4,11 +4,14 @@ using System.Web.UI;
 using TaskMaster.Application.BaseInfo.Users;
 using TaskMaster.Domain.Entities;
 using TaskMaster.Domain.Enums;
+using TaskMaster.Domain.Exceptions;
+using TaskMaster.WebForm.Components;
 
 namespace TaskMaster.WebForm
 {
     public partial class EditUser : Page
     {
+        private string UserId => Request.QueryString["id"];
         public IUpdateUser editUser { get; set; }
 
         public ISearchUsers searchUsers { get; set; }
@@ -31,8 +34,7 @@ namespace TaskMaster.WebForm
         {
             if (!IsPostBack)
             {
-                var id = Request.QueryString["id"];
-                var item = searchUsers.Respond(new ISearchUsers.Request { Id = Convert.ToInt32(id) }).Select(i => new
+                var item = searchUsers.Respond(new ISearchUsers.Request { Id = Convert.ToInt32(UserId) }).Select(i => new
                 {
                     i.Person.FirstName,
                     i.Person.LastName,
@@ -117,32 +119,42 @@ namespace TaskMaster.WebForm
 
         public void btnSave_Click(object sender, EventArgs e)
         {
-            var firstName = txtFirstName.Text.Trim();
-            var lastName = txtLastName.Text.Trim();
-            var username = txtUsername.Text.Trim();
-            var password = txtPassword.Text.Trim();
-            var gender = _Gender;
-            var role = _Role;
-            var ageText = tboxAge.Text.Trim();
-
-
-            var person = new Person
+            try
             {
-                FirstName = firstName,
-                LastName = lastName,
-                Gender = gender == "male" ? PersonGender.Gender.Male : PersonGender.Gender.Female,
-                Age = int.TryParse(ageText, out var age) ? age : 0
-            };
-            var user = new User
-            {
-                Id = Convert.ToInt32(Request.QueryString["id"]),
-                Username = username,
-                Password = password,
-                Role = role == "Intern" ? UserRole.Role.Intern : UserRole.Role.Designer,
-                Person = person
-            };
+                var firstName = txtFirstName.Text.Trim();
+                var lastName = txtLastName.Text.Trim();
+                var username = txtUsername.Text.Trim();
+                var password = txtPassword.Text.Trim();
+                var gender = _Gender;
+                var role = _Role;
+                var ageText = tboxAge.Text.Trim();
 
-            editUser.EditUser(new IUpdateUser.Request { User = user, Person = person });
+
+                var person = new Person
+                {
+                    FirstName = firstName,
+                    LastName = lastName,
+                    Gender = gender == "male" ? PersonGender.Gender.Male : PersonGender.Gender.Female,
+                    Age = int.TryParse(ageText, out var age) ? age : 0
+                };
+                var user = new User
+                {
+                    Id = Convert.ToInt32(UserId),
+                    Username = username,
+                    Password = password,
+                    Role = role == "Intern" ? UserRole.Role.Intern : UserRole.Role.Designer,
+                    Person = person
+                };
+
+                editUser.EditUser(new IUpdateUser.Request { User = user, Person = person });
+            }
+            catch (AppException ex)
+            {
+                MessageBox.ShowMessage(
+                    ex.Message,
+                    MessageControl.MessageType.Error
+                    );
+            }
 
             Response.Redirect("Users.aspx");
         }

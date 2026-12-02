@@ -6,6 +6,7 @@
 //     the code is regenerated. 
 // </auto-generated>
 //------------------------------------------------------------------------------
+using TaskMaster.WebForm.Components;
 
 namespace TaskMaster.WebForm
 {
@@ -175,5 +176,6 @@ namespace TaskMaster.WebForm
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancel;
+        protected global::TaskMaster.WebForm.Components.MessageControl MessageBox;
     }
 }
