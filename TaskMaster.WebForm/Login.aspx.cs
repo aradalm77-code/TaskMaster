@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Web;
-using System.Web.UI;
 using TaskMaster.Application.BaseInfo.Users;
-using TaskMaster.Domain.Exceptions;
 using TaskMaster.WebForm.Components;
+using TaskMaster.WebForm.Delegate;
 
 namespace TaskMaster.WebForm
 {
-    public partial class Login : Page
+    public partial class Login : BasePage
     {
+        protected override MessageControl MessageControl => MessageBox;
         public IHashPassword HashPassword { get; set; }
         public ILoginUser LoginUser { get; set; }
 
@@ -23,7 +23,7 @@ namespace TaskMaster.WebForm
 
         public void Signin(object sender, EventArgs e)
         {
-            try
+            ExecuteSafely(() =>
             {
                 var username = LoginUser.Login(new ILoginUser.Request
                 {
@@ -36,14 +36,7 @@ namespace TaskMaster.WebForm
 
                 Response.Cookies.Add(cookie);
                 Response.Redirect("./Users.aspx");
-            }
-            catch (AppException ex)
-            {
-                MessageBox.ShowMessage(
-                    ex.Message,
-                    MessageControl.MessageType.Error
-                );
-            }
+            });
         }
     }
 }

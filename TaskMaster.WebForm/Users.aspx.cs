@@ -1,16 +1,16 @@
 ﻿using System;
 using System.Linq;
-using System.Web.UI;
 using System.Web.UI.WebControls;
 using TaskMaster.Application.BaseInfo.Users;
 using TaskMaster.Domain.Entities;
 using TaskMaster.WebForm.Components;
+using TaskMaster.WebForm.Delegate;
 
 namespace TaskMaster.WebForm
 {
-    public partial class Users : Page
+    public partial class Users : BasePage
     {
-        // Page size
+        protected override MessageControl MessageControl => MessageBox;
         private const int PageSize = 6;
         public ISearchUsers SearchUser { get; set; }
 
@@ -51,56 +51,59 @@ namespace TaskMaster.WebForm
 
         private void LoadUsers()
         {
-            var request = new ISearchUsers.Request
+            ExecuteSafely(() =>
             {
-                SearchItem = txtSearch.Text.Trim()
-            };
-
-            var result = SearchUser.Respond(request);
-
-            var totalItems = result.Count();
-            var totalPages = (int)Math.Ceiling((double)totalItems / PageSize);
-
-            result = result.OrderBy(u => u.Id)
-                .Skip(CurrentPageNumber * PageSize)
-                .Take(PageSize);
-
-            Totalpages = totalPages;
-
-            if (Totalpages <= 0)
-            {
-                CurrentPageNumber = 0;
-            }
-            else
-            {
-                if (CurrentPageNumber >= Totalpages) CurrentPageNumber = Totalpages - 1;
-            }
-
-            var items = result
-                .Select(user => new
+                var request = new ISearchUsers.Request
                 {
-                    User = user,
-                    user.Person
-                })
-                .ToList();
+                    SearchItem = txtSearch.Text.Trim()
+                };
 
-            UsersRepeater.ItemDataBound -= UsersRepeater_ItemDataBound;
-            UsersRepeater.ItemDataBound += UsersRepeater_ItemDataBound;
+                var result = SearchUser.Respond(request);
 
-            UsersRepeater.DataSource = items;
-            UsersRepeater.DataBind();
+                var totalItems = result.Count();
+                var totalPages = (int)Math.Ceiling((double)totalItems / PageSize);
 
-            // Update pagination information
-            CurrentPage.InnerText = Totalpages > 0
-                ? $"Page {CurrentPageNumber + 1} of {Totalpages}"
-                : "Page 0 of 0";
+                result = result.OrderBy(u => u.Id)
+                    .Skip(CurrentPageNumber * PageSize)
+                    .Take(PageSize);
 
-            // Enable / Disable buttons
-            btnPreviousPage.Enabled = CurrentPageNumber > 0;
+                Totalpages = totalPages;
 
-            btnNextPage.Enabled =
-                Totalpages > 0 &&
-                CurrentPageNumber < Totalpages - 1;
+                if (Totalpages <= 0)
+                {
+                    CurrentPageNumber = 0;
+                }
+                else
+                {
+                    if (CurrentPageNumber >= Totalpages) CurrentPageNumber = Totalpages - 1;
+                }
+
+                var items = result
+                    .Select(user => new
+                    {
+                        User = user,
+                        user.Person
+                    })
+                    .ToList();
+
+                UsersRepeater.ItemDataBound -= UsersRepeater_ItemDataBound;
+                UsersRepeater.ItemDataBound += UsersRepeater_ItemDataBound;
+
+                UsersRepeater.DataSource = items;
+                UsersRepeater.DataBind();
+
+                // Update pagination information
+                CurrentPage.InnerText = Totalpages > 0
+                    ? $"Page {CurrentPageNumber + 1} of {Totalpages}"
+                    : "Page 0 of 0";
+
+                // Enable / Disable buttons
+                btnPreviousPage.Enabled = CurrentPageNumber > 0;
+
+                btnNextPage.Enabled =
+                    Totalpages > 0 &&
+                    CurrentPageNumber < Totalpages - 1;
+            });
         }
 
         private void UsersRepeater_ItemDataBound(

@@ -1,14 +1,15 @@
 ﻿
 using System;
-using System.Web.UI;
 using TaskMaster.Application.BaseInfo.ExceptionLogs;
 using TaskMaster.Domain.Entities;
+using TaskMaster.WebForm.Components;
+using TaskMaster.WebForm.Delegate;
 
 namespace TaskMaster.WebForm
 {
-    public partial class ErrorLogDetails : Page
+    public partial class ErrorLogDetails : BasePage
     {
-
+        protected override MessageControl MessageControl => MessageBox;
         public IGetLogById GetLogById { get; set; }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -19,23 +20,26 @@ namespace TaskMaster.WebForm
 
         private void LoadErrorDetails()
         {
-            string idValue = Request.QueryString["id"];
-
-            if (!int.TryParse(idValue, out int id) || id <= 0)
+            ExecuteSafely(() =>
             {
-                ShowNotFound();
-                return;
-            }
+                string idValue = Request.QueryString["id"];
 
-            ExceptionLog log = GetLogById.Respond(id);
+                if (!int.TryParse(idValue, out int id) || id <= 0)
+                {
+                    ShowNotFound();
+                    return;
+                }
 
-            if (log == null)
-            {
-                ShowNotFound();
-                return;
-            }
+                ExceptionLog log = GetLogById.Respond(id);
 
-            DisplayLog(log);
+                if (log == null)
+                {
+                    ShowNotFound();
+                    return;
+                }
+
+                DisplayLog(log);
+            });
         }
 
         private void DisplayLog(ExceptionLog log)

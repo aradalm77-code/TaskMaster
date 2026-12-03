@@ -1,16 +1,16 @@
 ﻿using System;
 using System.Linq;
-using System.Web.UI;
 using TaskMaster.Application.BaseInfo.Users;
 using TaskMaster.Domain.Entities;
 using TaskMaster.Domain.Enums;
-using TaskMaster.Domain.Exceptions;
 using TaskMaster.WebForm.Components;
+using TaskMaster.WebForm.Delegate;
 
 namespace TaskMaster.WebForm
 {
-    public partial class EditUser : Page
+    public partial class EditUser : BasePage
     {
+        protected override MessageControl MessageControl => MessageBox;
         private string UserId => Request.QueryString["id"];
         public IUpdateUser editUser { get; set; }
 
@@ -119,7 +119,7 @@ namespace TaskMaster.WebForm
 
         public void btnSave_Click(object sender, EventArgs e)
         {
-            try
+            ExecuteSafely(() =>
             {
                 var firstName = txtFirstName.Text.Trim();
                 var lastName = txtLastName.Text.Trim();
@@ -147,14 +147,7 @@ namespace TaskMaster.WebForm
                 };
 
                 editUser.EditUser(new IUpdateUser.Request { User = user, Person = person });
-            }
-            catch (AppException ex)
-            {
-                MessageBox.ShowMessage(
-                    ex.Message,
-                    MessageControl.MessageType.Error
-                    );
-            }
+            });
 
             Response.Redirect("Users.aspx");
         }

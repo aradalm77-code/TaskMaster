@@ -5,6 +5,11 @@
     TagPrefix="uc"
     TagName="UserItem" %>
 
+<%@ Register
+    Src="~/Components/MessageControl.ascx"
+    TagPrefix="uc"
+    TagName="Message" %>
+
 <!DOCTYPE html>
 <html lang="en">
 <head runat="server">
@@ -19,66 +24,16 @@
 
 <body>
 
-    <div class="form-message success" id="formMessage" role="status" aria-live="polite">
-
-        <span class="message-icon" aria-hidden="true">
-
-            <svg class="icon-success" viewBox="0 0 24 24" fill="none">
-                <path d="M5 12.5L9.5 17L19 7"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round" />
-            </svg>
-
-            <svg class="icon-error" viewBox="0 0 24 24" fill="none">
-                <path d="M12 8V13"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round" />
-                <circle cx="12" cy="16.5" r="1" fill="currentColor" />
-                <circle cx="12" cy="12" r="9"
-                    stroke="currentColor"
-                    stroke-width="2" />
-            </svg>
-
-            <svg class="icon-warning" viewBox="0 0 24 24" fill="none">
-                <path d="M12 8V13"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round" />
-                <circle cx="12" cy="16.5" r="1" fill="currentColor" />
-                <path d="M10.3 4.8L2.8 18A2 2 0 0 0 4.5 21H19.5A2 2 0 0 0 21.2 18L13.7 4.8A2 2 0 0 0 10.3 4.8Z"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linejoin="round" />
-            </svg>
-
-        </span>
-
-        <span class="message-content">
-            <strong class="message-title">Success</strong>
-            <span class="message-text">Your account has been created successfully.
-            </span>
-        </span>
-
-        <button
-            type="button"
-            class="message-close"
-            aria-label="Dismiss message"
-            id="closeMessage">
-            &times;
-       
-        </button>
-
-    </div>
-
     <form id="form1" runat="server">
 
         <asp:ScriptManager
             ID="ScriptManager1"
             runat="server"
             EnablePageMethods="true" />
+
+        <uc:Message
+            ID="MessageBox"
+            runat="server" />
 
         <main class="page">
 
@@ -269,7 +224,7 @@
                                 runat="server"
                                 ID="btnPreviousPage"
                                 class="page-number previous"
-                                OnClick="btnPreviousPage_Click" 
+                                OnClick="btnPreviousPage_Click"
                                 Text="Previous Page" />
 
                             <span
@@ -285,7 +240,7 @@
                                 href="?page=2"
                                 OnClick="btnNextPage_Click"
                                 Text="Next Page" />
-                                
+
 
                         </nav>
 

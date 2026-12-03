@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Web;
-using System.Web.UI;
 using TaskMaster.Application.BaseInfo.Users;
 using TaskMaster.Domain.Entities;
-using TaskMaster.Domain.Exceptions;
 using TaskMaster.WebForm.Components;
+using TaskMaster.WebForm.Delegate;
 namespace TaskMaster.WebForm
 {
-    public partial class Default : Page
+    public partial class Default : BasePage
     {
+        protected override MessageControl MessageControl => MessageBox;
         public ICreateUser CreateUser { get; set; }
 
         // Selected Gender
@@ -100,7 +100,7 @@ namespace TaskMaster.WebForm
         // -------------------------
         protected void btnRegister_Click(object sender, EventArgs e)
         {
-            try
+            ExecuteSafely(() =>
             {
                 var req = new ICreateUser.Req
                 {
@@ -124,14 +124,8 @@ namespace TaskMaster.WebForm
                 Response.Cookies.Add(cookie);
 
                 Response.Redirect("./Users.aspx");
-            }
-            catch (AppException ex)
-            {
-                MessageBox.ShowMessage(
-                    ex.Message,
-                    MessageControl.MessageType.Error
-                );
-            }
+            });
+
         }
     }
 }

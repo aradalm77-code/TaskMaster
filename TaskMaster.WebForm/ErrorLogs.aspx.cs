@@ -1,16 +1,16 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.UI;
 using System.Web.UI.WebControls;
 using TaskMaster.Application.BaseInfo.ExceptionLogs;
 using TaskMaster.Domain.Entities;
+using TaskMaster.WebForm.Components;
+using TaskMaster.WebForm.Delegate;
 
 namespace TaskMaster.WebForm
 {
-    public partial class ErrorLogs : System.Web.UI.Page
+    public partial class ErrorLogs : BasePage
     {
+        protected override MessageControl MessageControl => MessageBox;
         public IGetLogs GetLogs { get; set; }
         private const int PageSize = 10;
 
@@ -32,6 +32,7 @@ namespace TaskMaster.WebForm
             set => ViewState["TotalPages"] = value;
         }
 
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -40,48 +41,50 @@ namespace TaskMaster.WebForm
 
         private void LoadErrorLogs()
         {
-            var logs = GetLogs.Respond();
+            ExecuteSafely(() =>
+            {
+                var logs = GetLogs.Respond();
 
-            if (logs == null)
-                throw new InvalidOperationException("Logs query is null.");
+                if (logs == null)
+                    throw new InvalidOperationException("Logs query is null.");
 
-            int totalRecords = logs.Count();
+                int totalRecords = logs.Count();
 
-            TotalPages = (int)Math.Ceiling(
-                totalRecords / (double)PageSize
-            );
+                TotalPages = (int)Math.Ceiling(
+                    totalRecords / (double)PageSize
+                );
 
-            if (TotalPages > 0 && CurrentPageNumber >= TotalPages)
-                CurrentPageNumber = TotalPages - 1;
+                if (TotalPages > 0 && CurrentPageNumber >= TotalPages)
+                    CurrentPageNumber = TotalPages - 1;
 
-            var currentLogs = logs
-                .OrderByDescending(x => x.Date)
-                .Skip(CurrentPageNumber * PageSize)
-                .Take(PageSize)
-                .ToList();
+                var currentLogs = logs
+                    .OrderByDescending(x => x.Date)
+                    .Skip(CurrentPageNumber * PageSize)
+                    .Take(PageSize)
+                    .ToList();
 
-            ErrorLogsRepeater.DataSource = currentLogs;
-            ErrorLogsRepeater.DataBind();
+                ErrorLogsRepeater.DataSource = currentLogs;
+                ErrorLogsRepeater.DataBind();
 
-            // اطلاعات صفحه‌بندی
-            litTotalErrors.Text = totalRecords.ToString();
+                litTotalErrors.Text = totalRecords.ToString();
 
-            litStartRecord.Text = totalRecords == 0
-                ? "0"
-                : (CurrentPageNumber * PageSize + 1).ToString();
+                litStartRecord.Text = totalRecords == 0
+                    ? "0"
+                    : (CurrentPageNumber * PageSize + 1).ToString();
 
-            litEndRecord.Text = Math.Min(
-                (CurrentPageNumber + 1) * PageSize,
-                totalRecords
-            ).ToString();
+                litEndRecord.Text = Math.Min(
+                    (CurrentPageNumber + 1) * PageSize,
+                    totalRecords
+                ).ToString();
 
-            litCurrentPage.Text = (CurrentPageNumber + 1).ToString();
-            litTotalPages.Text = Math.Max(TotalPages, 1).ToString();
+                litCurrentPage.Text = (CurrentPageNumber + 1).ToString();
+                litTotalPages.Text = Math.Max(TotalPages, 1).ToString();
 
-            pnlEmptyState.Visible = totalRecords == 0;
+                pnlEmptyState.Visible = totalRecords == 0;
 
-            btnPreviousPage.Enabled = CurrentPageNumber > 0;
-            btnNextPage.Enabled = CurrentPageNumber < TotalPages - 1;
+                btnPreviousPage.Enabled = CurrentPageNumber > 0;
+                btnNextPage.Enabled = CurrentPageNumber < TotalPages - 1;
+            });
         }
 
         protected void ErrorLogsRepeater_ItemDataBound(
