@@ -2,6 +2,7 @@
 using System.Web.UI;
 using TaskMaster.Domain.Exceptions;
 using TaskMaster.WebForm.Components;
+using TaskMaster.WebForm.Helpers;
 
 namespace TaskMaster.WebForm.Delegate
 {
@@ -20,6 +21,14 @@ namespace TaskMaster.WebForm.Delegate
                     ex.Message,
                     MessageControl.MessageType.Error
                 );
+            }
+            catch (Exception ex)
+            {
+                MessageControl?.ShowMessage(
+                    "An unexpected error occurred.\nPlease try again later.",
+                    MessageControl.MessageType.Error
+                );
+                ExceptionLogger.LogException(ex);
             }
         }
     }

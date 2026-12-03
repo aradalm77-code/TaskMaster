@@ -149,7 +149,8 @@ namespace TaskMaster.WebForm
                 editUser.EditUser(new IUpdateUser.Request { User = user, Person = person });
             });
 
-            Response.Redirect("Users.aspx");
+            Response.Redirect("Users.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
         }
     }
 }

@@ -54,7 +54,8 @@ namespace TaskMaster.WebForm.Components
 
         public void EditUser(object sender, EventArgs e)
         {
-            Response.Redirect($"EditUser.aspx?id={UserId}");
+            Response.Redirect($"EditUser.aspx?id={UserId}", false);
+            Context.ApplicationInstance.CompleteRequest();
         }
     }
 }

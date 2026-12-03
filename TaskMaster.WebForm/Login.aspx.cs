@@ -35,7 +35,8 @@ namespace TaskMaster.WebForm
                 cookie.Value = username;
 
                 Response.Cookies.Add(cookie);
-                Response.Redirect("./Users.aspx");
+                Response.Redirect("./Users.aspx", false);
+                Context.ApplicationInstance.CompleteRequest();
             });
         }
     }

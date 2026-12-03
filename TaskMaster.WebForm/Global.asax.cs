@@ -10,6 +10,7 @@ using TaskMaster.Application.Interfaces;
 using TaskMaster.Persistence.DataAccess;
 using TaskMaster.Persistence.DataBaseContext;
 using TaskMaster.Persistence.Hash;
+using TaskMaster.WebForm.Helpers;
 
 namespace TaskMaster.WebForm
 {
@@ -94,37 +95,11 @@ namespace TaskMaster.WebForm
 
         protected void Application_Error(object sender, EventArgs e)
         {
-            var context = HttpContext.Current;
             var exception = Server.GetLastError();
 
-            if (exception is null || context is null) return;
-            try
-            {
-                var createLog = ContainerProvider.RequestLifetime.Resolve<ICreateLog>();
+            if (exception is null) return;
 
-                var userIdCookie = context.Request.Cookies["UserId"];
-
-                int? userId = null;
-
-                if (userIdCookie != null &&
-                    int.TryParse(userIdCookie.Value, out int parsedUserId))
-                {
-                    userId = parsedUserId;
-                }
-
-                createLog.Create(new ICreateLog.Request
-                {
-                    UserId = userId,
-                    Description = exception.Message,
-                    HttpStatusCode = exception is HttpException httpException ? httpException.GetHttpCode() : 0,
-                    TargetSite = exception.TargetSite.Name,
-                    StackTrace = exception.StackTrace,
-                });
-            }
-            catch (Exception ex)
-            {
-                Trace.TraceError($"Failed to save application error log: {ex}");
-            }
+            ExceptionLogger.LogException(exception);
         }
 
         protected void Session_End(object sender, EventArgs e)
